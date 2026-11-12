@@ -34,9 +34,9 @@ const base = import.meta.env.BASE_URL;
     <a
       href={`${base}${lang}/`}
       class="font-serif"
-      style="font-size:1.12rem;color:var(--ink);text-decoration:none;letter-spacing:-.02em;flex-shrink:0;transition:color .2s"
+      style="font-size:1.1rem;color:var(--ink);text-decoration:none;flex-shrink:0"
     >
-      JI<span style="color:var(--green)">.</span> Esteban
+      Jose Ignacio Esteban
     </a>
 
     <!-- Desktop links -->
@@ -61,7 +61,7 @@ const base = import.meta.env.BASE_URL;
     <div style="display:flex;align-items:center;gap:.75rem;flex-shrink:0">
       <a
         href={`${base}${t.switchLangHref}`}
-        style="font-family:'DM Mono',monospace;font-size:.68rem;background:var(--bg2);border:1px solid var(--border);padding:3px 10px;border-radius:5px;color:var(--ink2);text-decoration:none;transition:border-color .2s,color .2s"
+        style="font-size:.82rem;background:var(--bg2);border:1px solid var(--border);padding:3px 10px;border-radius:5px;color:var(--ink2);text-decoration:none;transition:border-color .2s,color .2s"
         class="lang-toggle"
       >
         {t.switchLang}
@@ -73,8 +73,8 @@ const base = import.meta.env.BASE_URL;
 
 <style>
   .lang-toggle:hover {
-    border-color: var(--green) !important;
-    color: var(--green-text) !important;
+    border-color: var(--accent) !important;
+    color: var(--accent-text) !important;
   }
 </style>
 

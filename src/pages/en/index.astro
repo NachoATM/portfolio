@@ -30,23 +30,25 @@ const articulos = (await getCollection("articulos")).filter(
   (a) => a.data.idioma === lang
 );
 
-const sortedProyectos = proyectos.sort((a, b) => {
-  if (a.data.destacado && !b.data.destacado) return -1;
-  if (!a.data.destacado && b.data.destacado) return 1;
-  return b.data.fecha.getTime() - a.data.fecha.getTime();
-});
+const projectOrder = [
+  "PlanObra — Industrialized Construction Scheduling",
+  "ERP for a precast concrete company",
+  "Custom Odoo Modules for Clients",
+  "Energy Consumption Optimization in HVAC Systems",
+  "AI-Based Football Training Load Optimization",
+  "U.S. Housing Price Predictor",
+  "Cardiovascular Disease Prediction",
+];
+const sortedProyectos = proyectos.sort(
+  (a, b) => projectOrder.indexOf(a.data.titulo) - projectOrder.indexOf(b.data.titulo)
+);
 
 const sortedTitulos = titulos.sort((a, b) => b.data.fecha.getTime() - a.data.fecha.getTime());
 const sortedCerts = certs.sort((a, b) => b.data.fecha.getTime() - a.data.fecha.getTime());
 ---
 
 <Base title="Jose Ignacio Esteban González · Portfolio" lang={lang}>
-  <Hero
-    lang={lang}
-    totalProyectos={proyectos.length}
-    totalTitulos={titulos.length}
-    totalCerts={certs.length}
-  />
+  <Hero lang={lang} />
 
   <hr class="sep" />
 
@@ -54,11 +56,10 @@ const sortedCerts = certs.sort((a, b) => b.data.fecha.getTime() - a.data.fecha.g
     <div class="section-header">
       <h2
         class="font-serif"
-        style="font-size:clamp(1.4rem,2.5vw,1.9rem);letter-spacing:-.02em;color:var(--ink)"
+        style="font-size:clamp(1.4rem,2.2vw,1.8rem);letter-spacing:-.01em;color:var(--ink)"
       >
         Projects
       </h2>
-      <span class="section-count">{String(proyectos.length).padStart(2, "0")}</span>
     </div>
     <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.15rem">
       {
@@ -96,10 +97,9 @@ const sortedCerts = certs.sort((a, b) => b.data.fecha.getTime() - a.data.fecha.g
     prompts.length > 0 ? (
       <section id="prompts" class="section-wrap">
         <div class="section-header">
-          <h2 class="font-serif" style="font-size:clamp(1.4rem,2.5vw,1.9rem);letter-spacing:-.02em;color:var(--ink)">
+          <h2 class="font-serif" style="font-size:clamp(1.4rem,2.2vw,1.8rem);letter-spacing:-.01em;color:var(--ink)">
             Prompts
           </h2>
-          <span class="section-count">{String(prompts.length).padStart(2, "0")}</span>
         </div>
         <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.15rem">
           {prompts.map((p) => (
@@ -130,10 +130,9 @@ const sortedCerts = certs.sort((a, b) => b.data.fecha.getTime() - a.data.fecha.g
     articulos.length > 0 ? (
       <section id="articulos" class="section-wrap">
         <div class="section-header">
-          <h2 class="font-serif" style="font-size:clamp(1.4rem,2.5vw,1.9rem);letter-spacing:-.02em;color:var(--ink)">
+          <h2 class="font-serif" style="font-size:clamp(1.4rem,2.2vw,1.8rem);letter-spacing:-.01em;color:var(--ink)">
             Articles
           </h2>
-          <span class="section-count">{String(articulos.length).padStart(2, "0")}</span>
         </div>
         <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.15rem">
           {articulos.map((a) => (

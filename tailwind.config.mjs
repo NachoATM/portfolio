@@ -5,16 +5,23 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        serif: ['"DM Serif Display"', "serif"],
-        sans:  ["Inter", "sans-serif"],
-        mono:  ['"DM Mono"', "monospace"],
+        serif: ["Georgia", "Cambria", '"Times New Roman"', "serif"],
+        sans: [
+          "-apple-system",
+          "BlinkMacSystemFont",
+          '"Segoe UI"',
+          "Roboto",
+          "Helvetica",
+          "Arial",
+          "sans-serif",
+        ],
       },
       colors: {
-        green: {
-          DEFAULT: "#1E5C40",
-          dark:    "#123D2A",
-          light:   "#8FD6A8",
-          bg:      "#e5f3eb",
+        accent: {
+          DEFAULT: "#8a3b24",
+          dark: "#6d2e1b",
+          light: "#d98a68",
+          bg: "#f5e9e3",
         },
       },
     },

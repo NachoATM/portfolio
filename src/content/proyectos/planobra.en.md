@@ -2,7 +2,7 @@
 idioma: "en"
 titulo: "PlanObra — Industrialized Construction Scheduling"
 fecha: 2026-09-01
-resumen: "SPA for developers and contractors working with prefabricated panel-based industrialized construction systems. Manages multiple projects, configures blocks and floors, calculates panel assembly scheduling, and generates Gantt charts."
+resumen: "Contractors working with prefabricated panels plan on-site assembly by hand, without dedicated tools. I built PlanObra, an SPA that manages multiple projects, lets you configure blocks and floors, calculates panel assembly scheduling and generates Gantt charts automatically. In use on real industrialized-construction projects since 2026."
 stack: ["JavaScript", "HTML5", "Python"]
 destacado: true
 icono: "bar-chart"
