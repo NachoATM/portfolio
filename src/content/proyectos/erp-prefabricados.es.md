@@ -6,4 +6,5 @@ resumen: "Las pymes de fabricaci√≥n suelen gestionar ventas, compras, fabricaci√
 stack: ["React", "Vite", "Tailwind CSS", "Supabase", "Zustand"]
 destacado: false
 icono: "database"
+badge: "Full Stack"
 ---

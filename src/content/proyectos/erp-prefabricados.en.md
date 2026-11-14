@@ -6,4 +6,5 @@ resumen: "Manufacturing SMEs often run sales, purchasing, manufacturing and ware
 stack: ["React", "Vite", "Tailwind CSS", "Supabase", "Zustand"]
 destacado: false
 icono: "database"
+badge: "Full Stack"
 ---
