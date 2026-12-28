@@ -1,87 +1,66 @@
 ---
+import { ui, home, type Lang } from "../i18n";
+
 interface Props {
-  lang: "es" | "en";
+  lang: Lang;
 }
 const { lang } = Astro.props;
+const t = ui[lang];
+const other: Lang = lang === "es" ? "en" : "es";
 
-const t = {
-  es: {
-    projects:     "Proyectos",
-    education:    "Formación",
-    repos:        "Repos",
-    prompts:      "Prompts",
-    articles:     "Artículos",
-    switchLang:   "EN",
-    switchLangHref: "/en/",
-  },
-  en: {
-    projects:     "Projects",
-    education:    "Education",
-    repos:        "Repos",
-    prompts:      "Prompts",
-    articles:     "Articles",
-    switchLang:   "ES",
-    switchLangHref: "",
-  },
-}[lang];
-
-const base = import.meta.env.BASE_URL;
+const links = [
+  ["#experiencia", t.experience],
+  ["#proyectos", t.projects],
+  ["#formacion", t.education],
+  ["#repos", t.repos],
+  ["#prompts", t.prompts],
+  ["#articulos", t.articles],
+  ["#contacto", t.contact],
+];
 ---
 
-<nav class="nav-wrap">
-  <div class="nav-inner">
-    <!-- Logo -->
-    <a
-      href={`${base}${lang}/`}
-      class="font-serif"
-      style="font-size:1.1rem;color:var(--ink);text-decoration:none;flex-shrink:0"
-    >
-      Jose Ignacio Esteban
-    </a>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a href={home(lang)} class="nav-name">Jose Ignacio Esteban</a>
 
-    <!-- Desktop links -->
-    <ul
-      class="nav-links-desktop"
-      style="display:flex;gap:1.75rem;list-style:none;margin:0;padding:0"
-    >
-      {[
-        ["#proyectos",  t.projects],
-        ["#formacion",  t.education],
-        ["#repos",      t.repos],
-        ["#prompts",    t.prompts],
-        ["#articulos",  t.articles],
-      ].map(([href, label]) => (
-        <li>
-          <a href={href} class="nav-link">{label}</a>
-        </li>
-      ))}
-    </ul>
+    <nav class="nav-links" aria-label={t.menu}>
+      {links.map(([href, label]) => <a href={href}>{label}</a>)}
+    </nav>
 
-    <!-- Controls -->
-    <div style="display:flex;align-items:center;gap:.75rem;flex-shrink:0">
-      <a
-        href={`${base}${t.switchLangHref}`}
-        style="font-size:.82rem;background:var(--bg2);border:1px solid var(--border);padding:3px 10px;border-radius:5px;color:var(--ink2);text-decoration:none;transition:border-color .2s,color .2s"
-        class="lang-toggle"
-      >
-        {t.switchLang}
-      </a>
-      <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme"></button>
+    <div class="nav-tools">
+      <a href={home(other)} hreflang={other} lang={other}>{t.otherLang}</a>
+      <button id="theme-toggle" class="theme-toggle" type="button" role="switch" aria-checked="false" aria-label={t.theme}>
+        <span></span>
+      </button>
+      <details class="nav-menu">
+        <summary>{t.menu}</summary>
+        <nav aria-label={t.menu}>
+          {links.map(([href, label]) => <a href={href}>{label}</a>)}
+        </nav>
+      </details>
     </div>
   </div>
-</nav>
-
-<style>
-  .lang-toggle:hover {
-    border-color: var(--accent) !important;
-    color: var(--accent-text) !important;
-  }
-</style>
+</header>
 
 <script>
-  const btn = document.getElementById("theme-toggle");
-  btn?.addEventListener("click", () => {
-    const isDark = document.documentElement.classList.toggle("dark");
-    localStorage.setItem("theme", isDark ? "dark" : "light");
+  const root = document.documentElement;
+  const btn = document.getElementById("theme-toggle")!;
+  btn.setAttribute("aria-checked", String(root.classList.contains("dark")));
+  btn.addEventListener("click", () => {
+    const dark = root.classList.toggle("dark");
+    btn.setAttribute("aria-checked", String(dark));
+    try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch {}
+  });
+
+  const menu = document.querySelector<HTMLDetailsElement>(".nav-menu")!;
+  document.addEventListener("click", (e) => {
+    const target = e.target as Element;
+    if (!menu.contains(target) || target.closest(".nav-menu a")) menu.open = false;
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && menu.open) {
+      menu.open = false;
+      menu.querySelector("summary")!.focus();
+    }
   });
 </script>

@@ -1,10 +1,10 @@
 ---
 idioma: "en"
-titulo: "machine_learning"
-descripcion: "ML analysis of 167 declassified documents from Spain's 1981 coup attempt (23-F): web scraping, NLP, topic modeling, network analysis and interactive visualization."
+titulo: "Spain's 1981 coup documents"
+descripcion: "Analysis of the 167 declassified documents on Spain's 1981 coup attempt: topics, network of people mentioned and change over time. Built by a team of three at the University of Navarra."
 repo: "https://github.com/NachoATM/machine_learning"
 lenguaje: "Python"
 color: "#3572A5"
-tags: ["NLP", "BERTopic", "NetworkX", "Scikit-learn"]
+tags: ["NLP", "BERTopic", "NetworkX"]
 destacado: true
 ---

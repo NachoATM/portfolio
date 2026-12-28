@@ -1,10 +1,10 @@
 ---
 idioma: "en"
-titulo: "Proyecto_MachineLearning"
-descripcion: "End-to-end model to predict residential property prices based on location, square footage, bedrooms, bathrooms and structural features."
+titulo: "Housing prices"
+descripcion: "U.S. housing price prediction, from data cleaning to the final model."
 repo: "https://github.com/NachoATM/Proyecto_MachineLearning"
 lenguaje: "Python"
 color: "#3572A5"
-tags: ["Machine Learning", "Python"]
+tags: ["Scikit-learn", "GeoPandas"]
 destacado: false
 ---

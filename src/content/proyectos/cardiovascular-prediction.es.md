@@ -1,10 +1,11 @@
 ---
 idioma: "es"
-titulo: "Predicción de enfermedades cardiovasculares"
+titulo: "Riesgo cardiovascular"
+corto: "Riesgo cardiovascular"
+orden: 6
 fecha: 2025-06-01
-resumen: "El objetivo era priorizar pacientes con riesgo cardiovascular a partir de datos clínicos abiertos. Hice el análisis exploratorio, probé varios modelos de clasificación en Scikit-learn y elegí el de mejor recall en la detección de casos de riesgo. Trabajo de Fin de Grado, 2025."
-stack: ["Scikit-learn", "EDA", "Python"]
+badge: "Trabajo de Fin de Grado"
+resumen: "Comparación de modelos de clasificación sobre datos clínicos abiertos. Elegí el de mejor recall, porque aquí lo más grave es pasar por alto a un paciente con riesgo."
+stack: ["Python", "Scikit-learn"]
 destacado: false
-icono: "activity"
-badge: "TFG"
 ---

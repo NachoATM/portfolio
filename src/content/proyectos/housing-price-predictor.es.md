@@ -1,10 +1,12 @@
 ---
 idioma: "es"
-titulo: "Predictor de Precios de Vivienda en EE. UU."
+titulo: "Precio de la vivienda en EE. UU."
+corto: "Precio de vivienda"
+orden: 7
 fecha: 2022-12-01
-resumen: "Para practicar un pipeline de ML completo, construí un modelo de regresión que predice el precio de viviendas en EE. UU. a partir de la zona, los metros cuadrados, habitaciones, baños y otras características estructurales, incluyendo limpieza de datos y geocodificación con GeoPandas. Proyecto de bootcamp, 2022."
-stack: ["Regresión", "Scikit-learn", "GeoPandas", "Python"]
+badge: "Proyecto de bootcamp"
+resumen: "Modelo de regresión que predice el precio de una vivienda por su zona, superficie y características. Incluye la limpieza de datos y la geocodificación."
+stack: ["Python", "Scikit-learn", "GeoPandas"]
+repo: "https://github.com/NachoATM/Proyecto_MachineLearning"
 destacado: false
-icono: "home"
-badge: "Bootcamp"
 ---

@@ -1,9 +1,9 @@
 ---
 idioma: "en"
-titulo: "Explainable ML Framework for Cardiovascular Risk Prediction"
+titulo: "Explainable cardiovascular risk prediction"
 fuente: "Frontiers in Artificial Intelligence"
-fecha: 2026-03-15
+fecha: 2026-04-29
 url: "https://www.frontiersin.org/journals/artificial-intelligence/articles/10.3389/frai.2026.1812622/full"
-resumen: "Proposes an ensemble learning architecture with SHAP to make cardiovascular risk prediction interpretable. Highly aligned with my thesis: same problem, same stack (Scikit-learn, EDA, Python) and the same commitment to explainability over black-box models."
-tags: ["XAI", "SHAP", "Ensemble Learning", "Cardiovascular", "Scikit-learn", "Python"]
+resumen: "Compares three models on about 70,000 patient records and uses SHAP to explain each prediction. It tackles the same problem as my bachelor's thesis and adds the explanation a doctor needs."
+tags: ["Cardiovascular risk", "SHAP"]
 ---

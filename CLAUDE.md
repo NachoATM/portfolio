@@ -6,7 +6,9 @@ Lee este archivo antes de hacer cualquier cambio.
 
 ```
 src/
+├── i18n.ts           ← textos de la interfaz ES/EN
 ├── content/          ← SOLO edita aquí para añadir contenido
+│   ├── experiencia/  → nombre.es.md + nombre.en.md
 │   ├── proyectos/    → nombre.es.md + nombre.en.md
 │   ├── titulos/      → nombre.es.md + nombre.en.md
 │   ├── certificaciones/
@@ -14,9 +16,9 @@ src/
 │   ├── prompts/
 │   └── articulos/
 ├── pages/
-│   ├── es/index.astro   ← protegido
+│   ├── index.astro      ← protegido (español)
 │   └── en/index.astro   ← protegido
-├── components/          ← protegido
+├── components/          ← protegido (Home.astro monta la portada en los dos idiomas)
 ├── layouts/             ← protegido
 └── styles/global.css    ← protegido
 ```
@@ -32,22 +34,41 @@ src/
 
 ### Proyecto
 ```yaml
-slug: "mi-proyecto"
 idioma: "es"
 titulo: "Nombre del proyecto"
-fecha: 2026-01-15
+corto: "Nombre corto"        # etiqueta en el cronograma
+orden: 1                      # posición en la lista
+inicio: 2025-09-01            # opcional: con inicio es una barra, sin él un hito
+fecha: 2026-01-15             # entrega o última versión
+badge: "Proyecto personal"
 resumen: "Una frase de qué hace"
+problema: "Qué hacía falta"   # problema, hecho y estado solo se ven si es destacado
+hecho: "Qué construiste"
+estado: "En qué punto está"
+imagen: "../../assets/proyectos/captura.webp"   # opcional, solo si es destacado
+imagen_alt: "Qué se ve en la captura"
+imagen_pie: "Pie de la captura"
 stack: ["Tech1", "Tech2"]
-repo: "https://github.com/usuario/repo"
-demo: "https://demo.com"
-destacado: false
-icono: "🔧"
-badge: "IA"
+repo: "https://github.com/usuario/repo"   # opcional
+demo: "https://demo.com"                  # opcional
+destacado: true               # false: va en "Proyectos académicos"
+```
+
+### Experiencia
+```yaml
+idioma: "es"
+puesto: "Puesto"
+empresa: "Empresa, Ciudad"
+corto: "Empresa"
+orden: 1
+periodo: "Desde junio de 2022"
+inicio: 2022-06-01
+fin: 2026-01-01               # opcional: sin fin, sigue en curso
+logros: ["Qué haces"]
 ```
 
 ### Título académico
 ```yaml
-slug: "mi-titulo"
 idioma: "es"
 titulo: "Nombre del título"
 institucion: "Nombre de la institución"
@@ -57,33 +78,32 @@ categoria: "Ingeniería"
 
 ### Certificación
 ```yaml
-slug: "mi-cert"
 idioma: "es"
 titulo: "Nombre de la certificación"
 emisor: "Emisor"
 fecha: 2025-01-15
 categoria: "Cloud"
 logo: "AWS"
-enlace_verificacion: ""
+enlace_verificacion: "https://..."   # opcional
 credencial_id: ""
 ```
 
 ### Repo
 ```yaml
-slug: "mi-repo"
 idioma: "es"
-titulo: "nombre-repo"
+titulo: "Nombre legible"
 descripcion: "Qué hace"
 repo: "https://github.com/usuario/repo"
 lenguaje: "Python"
 color: "#3572A5"
 tags: ["tag1"]
 destacado: false
+oculto: false                 # true si el repo no es público
 ```
 
 ## Reglas
 
-- Todo contenido necesita versión ES y EN con el mismo `slug`
+- Todo contenido necesita versión ES y EN con el mismo nombre de archivo (también es el ancla del cronograma)
 - No toques `src/pages/`, `src/components/`, `src/layouts/` sin preguntar
 - El tema claro/oscuro usa la clase `dark` en `<html>` (gestionado por JS en Base.astro)
 - Deploy automático al hacer push a `main`

@@ -1,10 +1,15 @@
 ---
 idioma: "en"
-titulo: "Energy Consumption Optimization in HVAC Systems"
+titulo: "Forecasting HVAC energy use"
+corto: "HVAC energy"
+orden: 4
 fecha: 2026-06-01
-resumen: "Building HVAC systems adjust climate control with fixed rules instead of using available IoT sensor data. I trained XGBoost models on real-time IoT time series to predict demand and adjust climate control dynamically, comparing simulated consumption against fixed-rule control. Master's thesis, 2026."
-stack: ["XGBoost", "Time Series", "IoT", "Python"]
+badge: "Master's thesis"
+resumen: "Predicts how much energy a building's climate control will use."
+problema: "To adjust a building's climate control ahead of time, you first need to know how much energy it will use."
+hecho: "I joined IoT sensor readings taken every 15 minutes from 2023 to 2025 with weather data, and compared five models against a simple baseline. I used SHAP to see which variables matter most."
+estado: "Submitted in 2026 at the University of Navarra. Public code."
+stack: ["Python", "XGBoost", "Random Forest", "LSTM", "Prophet", "SHAP"]
+repo: "https://github.com/NachoATM/e3lab-energy-prediction"
 destacado: true
-icono: "zap"
-badge: "Master's Thesis"
 ---

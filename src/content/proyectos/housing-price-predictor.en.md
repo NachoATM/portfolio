@@ -1,10 +1,12 @@
 ---
 idioma: "en"
-titulo: "U.S. Housing Price Predictor"
+titulo: "U.S. housing prices"
+corto: "Housing prices"
+orden: 7
 fecha: 2022-12-01
-resumen: "To practice a full ML pipeline, I built a regression model that predicts U.S. housing prices from location, square footage, bedrooms, bathrooms and other structural features, including data cleaning and geocoding with GeoPandas. Bootcamp project, 2022."
-stack: ["Regression", "Scikit-learn", "GeoPandas", "Python"]
+badge: "Bootcamp project"
+resumen: "A regression model that predicts a home's price from its area, size and features. Includes data cleaning and geocoding."
+stack: ["Python", "Scikit-learn", "GeoPandas"]
+repo: "https://github.com/NachoATM/Proyecto_MachineLearning"
 destacado: false
-icono: "home"
-badge: "Bootcamp"
 ---

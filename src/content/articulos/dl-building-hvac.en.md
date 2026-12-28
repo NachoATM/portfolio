@@ -1,9 +1,9 @@
 ---
 idioma: "en"
-titulo: "Intelligent Energy Optimization in Buildings with Deep Learning"
-fuente: "MDPI Energies"
-fecha: 2026-01-15
+titulo: "Climate control based on classroom occupancy"
+fuente: "Energies (MDPI)"
+fecha: 2026-01-13
 url: "https://www.mdpi.com/1996-1073/19/2/379"
-resumen: "Evaluates six ML models to predict optimal room temperature based on occupancy detected with YOLO, achieving 97.36% accuracy with decision trees. HVAC systems consume 40% of building energy — exactly the problem I tackle in my ongoing thesis on climate system optimization."
-tags: ["Deep Learning", "HVAC", "Energy Efficiency", "IoT", "Buildings", "Time Series"]
+resumen: "Detects occupancy with YOLO and predicts the preferred temperature. In its simulation, running HVAC only when people are present, at that temperature, saves about 76% of energy. It complements my thesis: I predict consumption, they act on it."
+tags: ["HVAC", "YOLO"]
 ---

@@ -2,62 +2,56 @@
 import "../styles/global.css";
 import Nav from "../components/Nav.astro";
 import Footer from "../components/Footer.astro";
+import { ui, home, path, type Lang } from "../i18n";
 
 interface Props {
-  title?: string;
-  description?: string;
-  lang?: "es" | "en";
+  lang: Lang;
 }
 
-const {
-  title = "Portfolio",
-  description = "Portfolio personal de desarrollo e inteligencia artificial.",
-  lang = "es",
-} = Astro.props;
-
-const base = import.meta.env.BASE_URL;
-const ogImage = `https://nachoatm.github.io${base}/og-image.png`;
-const canonical = `https://nachoatm.github.io${base}/`;
+const { lang } = Astro.props;
+const t = ui[lang];
+const abs = (p: string) => new URL(p, Astro.site).href;
+const canonical = abs(home(lang));
+const ogImage = abs(path("og-image.png"));
 ---
 
 <!doctype html>
-<html lang={lang} class="light">
+<html lang={lang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content={description} />
-    <title>{title}</title>
+    <title>{t.title}</title>
+    <meta name="description" content={t.description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="es" href={abs(home("es"))} />
+    <link rel="alternate" hreflang="en" href={abs(home("en"))} />
+    <link rel="icon" type="image/svg+xml" href={path("favicon.svg")} />
 
-    <!-- Open Graph / LinkedIn -->
-    <meta property="og:type"        content="website" />
-    <meta property="og:url"         content={canonical} />
-    <meta property="og:title"       content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:image"       content={ogImage} />
-    <meta property="og:image:width"  content="1200" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={t.title} />
+    <meta property="og:description" content={t.description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
 
-    <!-- Twitter card (también lo usa LinkedIn a veces) -->
-    <meta name="twitter:card"        content="summary_large_image" />
-    <meta name="twitter:title"       content={title} />
-    <meta name="twitter:description" content={description} />
-    <meta name="twitter:image"       content={ogImage} />
-
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script is:inline>
+      // En el head para que el tema se aplique antes del primer pintado
+      (() => {
+        let saved = null;
+        try { saved = localStorage.getItem("theme"); } catch {}
+        const dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.classList.toggle("dark", dark);
+      })();
+    </script>
   </head>
   <body>
+    <a class="skip" href="#main">{t.skip}</a>
     <Nav lang={lang} />
-    <main>
+    <main id="main">
       <slot />
     </main>
     <Footer lang={lang} />
-
-    <script is:inline>
-      // Apply saved theme before paint
-      const saved = localStorage.getItem("theme");
-      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-      const theme = saved || (prefersDark ? "dark" : "light");
-      document.documentElement.classList.toggle("dark", theme === "dark");
-    </script>
   </body>
 </html>

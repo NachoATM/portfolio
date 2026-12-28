@@ -15,7 +15,7 @@ El sitio está construido utilizando arquitectura de islas para un rendimiento �
 | **[Astro 4](https://astro.build)** | Framework principal (Generación de Sitios Estáticos - SSG) |
 | **[Tailwind CSS 3](https://tailwindcss.com)** | Estilos basados en utilidades y diseño responsivo |
 | **[React 18](https://react.dev)** | Componentes interactivos aislados (cuando aplica) |
-| **Google Fonts** | Tipografía: `Inter` (cuerpo), `DM Serif` (títulos), `DM Mono` (código) |
+| **Barlow** | Tipografía incluida en `src/assets/fonts` (Barlow y Barlow Condensed, licencia OFL) |
 
 ---
 
@@ -52,89 +52,62 @@ El proyecto sigue una estructura limpia donde el contenido está estrictamente s
 
 ```bash
 src/
+├── i18n.ts            # Textos de la interfaz en ES y EN
+├── assets/fonts/
 ├── components/
-│   ├── ArticleCard.astro
-│   ├── Footer.astro
-│   ├── FormacionSection.astro
+│   ├── Home.astro         # Monta la portada para los dos idiomas
 │   ├── Hero.astro
-│   ├── Nav.astro
-│   ├── ProjectCard.astro
+│   ├── Timeline.astro     # Cronograma, generado a partir del contenido
+│   ├── ProjectSheet.astro
 │   ├── PromptCard.astro
-│   └── ReposSection.astro
+│   ├── Section.astro
+│   ├── Nav.astro
+│   └── Footer.astro
 ├── content/
 │   ├── articulos/
 │   ├── certificaciones/
+│   ├── experiencia/
 │   ├── prompts/
 │   ├── proyectos/
 │   ├── repos/
 │   └── titulos/
-├── layouts/
-│   └── Base.astro
+├── layouts/Base.astro
 ├── pages/
-│   ├── en/
-│   │   └── index.astro
-│   └── es/
-│       └── index.astro
-└── styles/
-    └── global.css
-public/
-├── logos/
-└── pdfs/
+│   ├── index.astro        # Español
+│   ├── en/index.astro     # Inglés
+│   └── es/index.astro     # Redirige a la raíz
+└── styles/global.css
+scripts/generate-og.cjs    # Regenera public/og-image.png
 ```
 
 ---
 
 ## ✍️ Gestión de Contenido (Añadir nuevos elementos)
 
-El contenido se gestiona en **pares de archivos Markdown** (`.es.md` y `.en.md`). Para añadir un elemento, crea ambos archivos en su respectiva carpeta de `src/content/` y rellena el *frontmatter* siguiendo estas plantillas:
+El contenido se gestiona en **pares de archivos Markdown** (`.es.md` y `.en.md`). Para añadir un elemento, crea ambos archivos en su respectiva carpeta de `src/content/` y rellena el *frontmatter* siguiendo las plantillas de [CLAUDE.md](CLAUDE.md). El cronograma se actualiza solo a partir de las fechas.
 
 
 > **Nota:** El cuerpo del archivo Markdown (`.md`) de los prompts se convertirá automáticamente en el texto copiable de la tarjeta en la interfaz.
 
 ---
 
-## 🎨 Personalización de Estilos y Visuales
+## 🎨 Estilo
 
-### Catálogo de Iconos para Proyectos
+La identidad parte de un plano de obra: blanco sobre azul en la cabecera, un cajetín con los datos principales y un cronograma Gantt. Los colores son variables CSS en `src/styles/global.css`, con valores para tema claro y oscuro:
 
-El campo `icono` del Frontmatter acepta los siguientes identificadores definidos por Lucide/Estilos inline:
-
-* `zap` | `brain` | `home` | `activity` | `bar-chart`
-* `cpu` | `database` | `network` | `code` | `trending-up` | `layers`
-
-### Añadir nuevos Logos de Certificadoras
-
-Los logos de los emisores están embebidos como SVGs para evitar peticiones HTTP innecesarias. Para añadir uno nuevo:
-
-1. Abre `src/components/FormacionSection.astro`.
-2. Localiza el objeto `brandLogos`.
-3. Añade tu nueva marca. La **clave** debe coincidir exactamente con el campo `emisor` del Markdown:
-
-javascript
-   MiEmisor: {
-     bg: 'bg-blue-50 dark:bg-blue-950/30',
-     border: 'border-blue-100 dark:border-blue-900/50',
-     html: '<svg>...</svg>' // Tu SVG inline aquí
-   }
-
-
-
-### Paleta de Colores Corporativa
-
-El diseño se rige bajo una identidad visual basada en verdes botánicos/tecnológicos configurados mediante variables CSS en `src/styles/global.css`:
-
-| Variable | Valor Hex | Uso Principal |
+| Variable | Valor (claro) | Uso |
 | --- | --- | --- |
-| `--green` | `#1E5C40` | Color de acento principal, botones y enlaces |
-| `--green-dark` | `#123D2A` | Estados *hover* de botones principales |
-| `--green-light` | `#8FD6A8` | Gradientes decorativos y acentos en modo oscuro |
-| `--green-bg` | `#e5f3eb` | Fondos suaves para Badges, etiquetas e iconos |
+| `--plan` | `#12408f` | Fondo de cabecera, menú y pie |
+| `--mark` | `#ffc93c` | Hitos y línea de hoy |
+| `--paper` | `#f6f9fd` | Fondo de página |
+| `--ink` | `#10213d` | Texto |
+| `--link` | `#12408f` | Enlaces |
 
 ---
 
 ## 🌐 Internacionalización (i18n)
 
-El sitio soporta **Español (ES)** e **Inglés (EN)** de forma nativa a través del enrutamiento de carpetas de Astro (`src/pages/es/` y `src/pages/en/`).
+El sitio soporta **Español (ES)** e **Inglés (EN)** de forma nativa con el español en la raíz y el inglés en `/en/`.
 
 * Cada vez que agregues un contenido en un idioma, **es obligatorio** crear su contraparte en el otro idioma para evitar inconsistencias en el renderizado de las páginas.
 * Las colecciones de Astro filtran automáticamente los archivos usando el parámetro `idioma` definido en el frontmatter.

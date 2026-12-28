@@ -2,17 +2,41 @@ import { defineCollection, z } from "astro:content";
 
 const proyectos = defineCollection({
   type: "content",
-  schema: z.object({
+  schema: ({ image }) => z.object({
     idioma: z.enum(["es", "en"]),
     titulo: z.string(),
+    corto: z.string(), // etiqueta en el cronograma
+    orden: z.number(), // posición en la lista
+    inicio: z.date().optional(), // con inicio: barra; sin él: hito
     fecha: z.date(),
     resumen: z.string(),
+    // Solo se muestran en los proyectos destacados
+    problema: z.string().optional(),
+    hecho: z.string().optional(),
+    estado: z.string().optional(),
+    imagen: image().optional(), // captura en src/assets/proyectos
+    imagen_alt: z.string().optional(),
+    imagen_pie: z.string().optional(),
     stack: z.array(z.string()),
     repo: z.string().url().optional(),
     demo: z.string().url().optional(),
     destacado: z.boolean().default(false),
-    icono: z.string().default("🔧"),
     badge: z.string().optional(),
+  }),
+});
+
+const experiencia = defineCollection({
+  type: "content",
+  schema: z.object({
+    idioma: z.enum(["es", "en"]),
+    puesto: z.string(),
+    empresa: z.string(),
+    corto: z.string(),
+    orden: z.number(), // el puesto principal, primero
+    periodo: z.string(),
+    inicio: z.date(),
+    fin: z.date().optional(),
+    logros: z.array(z.string()),
   }),
 });
 
@@ -54,6 +78,7 @@ const repos = defineCollection({
     color: z.string().default("#3572A5"),
     tags: z.array(z.string()),
     destacado: z.boolean().default(false),
+    oculto: z.boolean().default(false), // true si el repo no es público
   }),
 });
 
@@ -86,6 +111,7 @@ const articulos = defineCollection({
 
 export const collections = {
   proyectos,
+  experiencia,
   titulos,
   certificaciones,
   repos,

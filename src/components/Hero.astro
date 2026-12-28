@@ -1,53 +1,38 @@
 ---
+import Timeline, { type Group } from "./Timeline.astro";
+import { ui, path, type Lang } from "../i18n";
+
 interface Props {
-  lang: "es" | "en";
+  lang: Lang;
+  groups: Group[];
 }
-
-const { lang } = Astro.props;
-const base = import.meta.env.BASE_URL;
-
-const t = {
-  es: {
-    role:     "Data Engineer & Data Scientist",
-    tagline:
-      "Especialista en Inteligencia Artificial, Big Data y desarrollo de software.",
-    cta1: "Ver proyectos",
-    cta2: "Ver CV",
-  },
-  en: {
-    role:     "Data Engineer & Data Scientist",
-    tagline:
-      "Specialist in Artificial Intelligence, Big Data and software development.",
-    cta1: "View projects",
-    cta2: "View CV",
-  },
-}[lang];
+const { lang, groups } = Astro.props;
+const t = ui[lang];
 ---
 
-<div class="hero-section">
-  <div class="hero-wrap">
-    <h1
-      class="font-serif"
-      style="font-size:clamp(2.1rem,4.2vw,3rem);line-height:1.15;letter-spacing:-.01em;color:var(--ink)"
-    >
-      Jose Ignacio Esteban González
-    </h1>
+<div class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <div>
+        <h1>Jose Ignacio Esteban González</h1>
+        <p class="hero-role">{t.role}</p>
+        <p class="hero-intro">{t.intro}</p>
+        <div class="hero-actions">
+          <a href="#proyectos" class="btn btn-solid">{t.seeProjects}</a>
+          <a href={path(`pdfs/cv-${lang}.pdf`)} target="_blank" rel="noopener" class="btn">{t.seeCv}</a>
+        </div>
+      </div>
 
-    <p style="font-size:1rem;color:var(--ink2);margin-top:.6rem">
-      {t.role}
-    </p>
-
-    <p
-      style="font-size:1.05rem;color:var(--ink2);margin-top:1.4rem;max-width:560px;line-height:1.7"
-    >
-      {t.tagline}
-    </p>
-
-    <div style="display:flex;gap:.9rem;margin-top:2rem;flex-wrap:wrap">
-      <a href="#proyectos" class="btn-primary">{t.cta1}</a>
-      <a href={`${base}/pdfs/cv-${lang}.pdf`} target="_blank" rel="noopener" class="btn-secondary">
-        {t.cta2}
-      </a>
+      <dl class="sheet">
+        {t.sheet.map(([k, v]) => (
+          <div>
+            <dt>{k}</dt>
+            <dd>{v}</dd>
+          </div>
+        ))}
+      </dl>
     </div>
+
+    <Timeline lang={lang} groups={groups} />
   </div>
 </div>

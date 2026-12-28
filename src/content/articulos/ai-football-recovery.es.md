@@ -1,9 +1,9 @@
 ---
 idioma: "es"
-titulo: "IA en fútbol juvenil: predicción de recuperación con ML"
-fuente: "PubMed Central (PMC)"
-fecha: 2026-04-01
+titulo: "Predecir la recuperación en fútbol juvenil"
+fuente: "Healthcare (MDPI)"
+fecha: 2025-12-16
 url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12732887/"
-resumen: "Estudio que integra datos físicos, técnicos, tácticos y de maduración para predecir la recuperación de jugadores de fútbol sub-élite mediante ML. Es prácticamente el problema gemelo al de mi TFM: optimizar cargas de entrenamiento mediante algoritmos de clasificación aplicados a métricas deportivas reales."
-tags: ["Fútbol", "Random Forest", "Deportes", "Cargas de Entrenamiento", "Recuperación", "ML"]
+resumen: "Con 40 jugadores sub-11 y sub-13, la maduración y la antropometría pesan más que la carga de entrenamiento. Es un buen contrapunto a mi TFM, que parte justo de la carga."
+tags: ["Fútbol", "Recuperación"]
 ---

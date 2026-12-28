@@ -1,10 +1,17 @@
 ---
 idioma: "en"
-titulo: "ERP for a precast concrete company"
+titulo: "ERP for precast concrete"
+corto: "Precast ERP"
+orden: 2
 fecha: 2026-10-01
-resumen: "Manufacturing SMEs often run sales, purchasing, manufacturing and warehouse tracking across disconnected spreadsheets. As a personal project, I built a multi-module ERP (sales, purchasing, orders, quality, manufacturing, fleet, maintenance, warehouse, projects) for a precast concrete company, with a unified article catalog and bill of materials, using React, Supabase and Zustand. Working demo, in active development since 2026."
+badge: "Personal project"
+resumen: "Brings a precast company's sales, manufacturing, quality and warehouse together."
+problema: "Many manufacturing SMEs run sales, purchasing, production and warehouse in spreadsheets that don't talk to each other."
+hecho: "An ERP with nine modules, from sales and purchasing to fleet and maintenance, sharing a single catalog of articles and bills of materials."
+estado: "Working demo, in active development."
+imagen: "../../assets/proyectos/erp-prefabricados.webp"
+imagen_alt: "The ERP's factory control board, with pieces arranged by stage: scheduled, reinforced, cast, cured and in the yard"
+imagen_pie: "Every piece, from scheduling to the storage yard. Interface in Spanish, fictional data."
 stack: ["React", "Vite", "Tailwind CSS", "Supabase", "Zustand"]
-destacado: false
-icono: "database"
-badge: "Full Stack"
+destacado: true
 ---

@@ -1,10 +1,11 @@
 ---
 idioma: "en"
-titulo: "AI-Based Football Training Load Optimization"
+titulo: "Injury risk in football"
+corto: "Football injuries"
+orden: 5
 fecha: 2025-06-01
-resumen: "Coaching staffs need to anticipate overload injuries without relying on invasive biometric sensors. I built Random Forest and neural network models in Python to estimate injury risk from training load and adjust sessions accordingly. Master's thesis, 2025."
-stack: ["Random Forest", "Neural Networks", "Python", "Scikit-learn"]
-destacado: true
-icono: "brain"
-badge: "Master's Thesis"
+badge: "Master's thesis"
+resumen: "Random Forest and neural network models that estimate injury risk from training load, without invasive biometric sensors, so sessions can be adjusted."
+stack: ["Python", "Scikit-learn", "Random Forest", "Neural networks"]
+destacado: false
 ---

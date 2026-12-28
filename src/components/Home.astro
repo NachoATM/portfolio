@@ -1,0 +1,178 @@
+---
+// Portada completa. La comparten / (es) y /en/.
+import { getCollection } from "astro:content";
+import Base from "../layouts/Base.astro";
+import Hero from "./Hero.astro";
+import Section from "./Section.astro";
+import ProjectSheet from "./ProjectSheet.astro";
+import PromptCard from "./PromptCard.astro";
+import { ui, anchor, years, type Lang } from "../i18n";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = ui[lang];
+
+const own = ({ data }: { data: { idioma: Lang } }) => data.idioma === lang;
+const newest = (a: { data: { fecha: Date } }, b: { data: { fecha: Date } }) =>
+  b.data.fecha.getTime() - a.data.fecha.getTime();
+
+const experiencia = (await getCollection("experiencia", own)).sort(
+  (a, b) => a.data.orden - b.data.orden
+);
+const proyectos = (await getCollection("proyectos", own)).sort((a, b) => a.data.orden - b.data.orden);
+const titulos = (await getCollection("titulos", own)).sort(newest);
+const certs = (await getCollection("certificaciones", own)).sort(newest);
+const repos = (await getCollection("repos", own))
+  .filter((r) => !r.data.oculto)
+  .sort((a, b) => Number(b.data.destacado) - Number(a.data.destacado));
+const prompts = await getCollection("prompts", own);
+const articulos = (await getCollection("articulos", own)).sort(newest);
+
+const main = proyectos.filter((p) => p.data.destacado);
+const rest = proyectos.filter((p) => !p.data.destacado);
+
+const groups = [
+  {
+    name: t.work,
+    rows: experiencia.map((e) => ({
+      label: e.data.corto,
+      href: `#${anchor(e.id)}`,
+      start: e.data.inicio,
+      end: e.data.fin,
+    })),
+  },
+  {
+    name: t.projects,
+    rows: [...proyectos].sort(newest).map((p) => ({
+      label: p.data.corto,
+      href: `#${anchor(p.id)}`,
+      start: p.data.inicio,
+      end: p.data.fecha,
+    })),
+  },
+  {
+    name: t.education,
+    rows: titulos.map((d) => ({
+      label: d.data.institucion,
+      href: `#${anchor(d.id)}`,
+      start: d.data.fecha_inicio,
+      end: d.data.fecha,
+    })),
+  },
+];
+
+const month = (d: Date) =>
+  d.toLocaleDateString(lang === "es" ? "es-ES" : "en-GB", { month: "long", year: "numeric", timeZone: "UTC" });
+---
+
+<Base lang={lang}>
+  <Hero lang={lang} groups={groups} />
+
+  <Section id="experiencia" title={t.experience}>
+    {experiencia.map(({ id, data }) => (
+      <article id={anchor(id)} class="job">
+        <div>
+          <h3>{data.puesto}</h3>
+          <p>{data.empresa}</p>
+          <p class="meta">{data.periodo}</p>
+        </div>
+        <ul>
+          {data.logros.map((l) => <li>{l}</li>)}
+        </ul>
+      </article>
+    ))}
+  </Section>
+
+  <Section id="proyectos" title={t.projects}>
+    {main.map((p) => <ProjectSheet lang={lang} project={p} />)}
+    {rest.length > 0 && (
+      <>
+        <h3 class="sub">{t.otherProjects}</h3>
+        <div class="cols-3">
+          {rest.map(({ id, data }) => (
+            <article id={anchor(id)} class="mini">
+              <h4>{data.titulo}</h4>
+              <p class="meta">{data.badge}, {years(data.inicio, data.fecha)}</p>
+              <p>{data.resumen}</p>
+              <p class="meta">{data.stack.join(", ")}</p>
+              {data.repo && (
+                <p class="links"><a href={data.repo} target="_blank" rel="noopener">{t.code}</a></p>
+              )}
+            </article>
+          ))}
+        </div>
+      </>
+    )}
+  </Section>
+
+  <Section id="formacion" title={t.education}>
+    <div class="cols-2">
+      <div>
+        <h3 class="sub">{t.degrees}</h3>
+        <ul class="list">
+          {titulos.map(({ id, data }) => (
+            <li id={anchor(id)}>
+              <span class="list-year">{years(data.fecha_inicio, data.fecha)}</span>
+              <span><strong>{data.titulo}</strong>{data.institucion}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <h3 class="sub">{t.certs}</h3>
+        <ul class="list">
+          {certs.map(({ data }) => (
+            <li>
+              <span class="list-year">{data.fecha.getUTCFullYear()}</span>
+              <span>
+                <strong>{data.titulo}</strong>{data.emisor}
+                {data.enlace_verificacion && (
+                  <a href={data.enlace_verificacion} target="_blank" rel="noopener">{t.verify}</a>
+                )}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="repos" title={t.repos}>
+    <a slot="head" href="https://github.com/NachoATM" target="_blank" rel="noopener">{t.profile}</a>
+    <div class="cols-3">
+      {repos.map(({ data }) => (
+        <article class="mini">
+          <h3><a href={data.repo} target="_blank" rel="noopener">{data.titulo}</a></h3>
+          <p>{data.descripcion}</p>
+          <p class="meta">{[data.lenguaje, ...data.tags].join(", ")}</p>
+        </article>
+      ))}
+    </div>
+  </Section>
+
+  {prompts.length > 0 && (
+    <Section id="prompts" title={t.prompts} intro={t.promptsIntro}>
+      <div class="cols-2">
+        {prompts.map(({ data, body }) => (
+          <PromptCard lang={lang} titulo={data.titulo} descripcion={data.descripcion} body={body} github={data.github} demo={data.demo} />
+        ))}
+      </div>
+    </Section>
+  )}
+
+  {articulos.length > 0 && (
+    <Section id="articulos" title={t.articles} intro={t.articlesIntro}>
+      <div class="cols-2">
+        {articulos.map(({ data }) => (
+          <article class="mini">
+            <h3><a href={data.url} target="_blank" rel="noopener">{data.titulo}</a></h3>
+            <p class="meta">{data.fuente}, {month(data.fecha)}</p>
+            <p>{data.resumen}</p>
+          </article>
+        ))}
+      </div>
+    </Section>
+  )}
+</Base>

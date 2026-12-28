@@ -1,10 +1,11 @@
 ---
 idioma: "es"
-titulo: "Optimización de cargas de entrenamiento en fútbol mediante IA"
+titulo: "Riesgo de lesión en fútbol"
+corto: "Lesiones en fútbol"
+orden: 5
 fecha: 2025-06-01
-resumen: "Los cuerpos técnicos necesitan anticipar lesiones por sobrecarga sin depender de sensores biométricos invasivos. Construí modelos de Random Forest y redes neuronales en Python para estimar el riesgo de lesión a partir de la carga de entrenamiento y ajustar las sesiones en consecuencia. Trabajo de Fin de Máster, 2025."
-stack: ["Random Forest", "Redes Neuronales", "Python", "Scikit-learn"]
-destacado: true
-icono: "brain"
-badge: "TFM"
+badge: "Trabajo de Fin de Máster"
+resumen: "Modelos de Random Forest y redes neuronales que estiman el riesgo de lesión a partir de la carga de entrenamiento, sin sensores biométricos invasivos, para ajustar las sesiones."
+stack: ["Python", "Scikit-learn", "Random Forest", "Redes neuronales"]
+destacado: false
 ---

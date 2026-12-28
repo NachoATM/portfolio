@@ -1,9 +1,9 @@
 ---
 idioma: "en"
-titulo: "AI in Sub-Elite Youth Football: Predicting Recovery with ML"
-fuente: "PubMed Central (PMC)"
-fecha: 2026-04-01
+titulo: "Predicting recovery in youth football"
+fuente: "Healthcare (MDPI)"
+fecha: 2025-12-16
 url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12732887/"
-resumen: "Study integrating physical, technical, tactical and maturation data to predict recovery in sub-elite youth football players using ML. Virtually the twin problem to my thesis: optimizing training loads via classification algorithms applied to real sports metrics."
-tags: ["Football", "Random Forest", "Sports", "Training Load", "Recovery", "ML"]
+resumen: "In 40 under-11 and under-13 players, maturation and body measurements matter more than training load. A useful counterpoint to my master's thesis, which starts from load."
+tags: ["Football", "Recovery"]
 ---

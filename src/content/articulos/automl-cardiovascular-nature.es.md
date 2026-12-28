@@ -1,9 +1,9 @@
 ---
 idioma: "es"
-titulo: "Evaluación de riesgo cardiovascular mejorada con AutoML"
-fuente: "Nature Scientific Reports"
-fecha: 2025-02-10
+titulo: "AutoML para evaluar el riesgo cardiovascular"
+fuente: "Scientific Reports"
+fecha: 2025-10-20
 url: "https://www.nature.com/articles/s41598-025-24189-z"
-resumen: "Publicado en Nature, demuestra que AutoML supera a los modelos clínicos tradicionales (Framingham) en predicción de riesgo cardiovascular. Los factores clave identificados —edad, troponina T, BMI y colesterol— coinciden con las variables que analicé en mi TFG, lo que valida el enfoque del proyecto."
-tags: ["AutoML", "Cardiovascular", "Machine Learning", "Nature", "Predicción Clínica"]
+resumen: "Entrena modelos con un estudio clínico y los valida con otro distinto. Lo más útil para mí es que detecta deriva en los datos: un modelo que funciona en un hospital puede necesitar ajustes en otro."
+tags: ["Riesgo cardiovascular", "AutoML"]
 ---

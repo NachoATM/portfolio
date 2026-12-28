@@ -1,9 +1,9 @@
 ---
 idioma: "es"
-titulo: "Optimización energética inteligente en edificios con Deep Learning"
-fuente: "MDPI Energies"
-fecha: 2026-01-15
+titulo: "Climatización según la ocupación del aula"
+fuente: "Energies (MDPI)"
+fecha: 2026-01-13
 url: "https://www.mdpi.com/1996-1073/19/2/379"
-resumen: "Evalúa seis modelos de ML para predecir la temperatura óptima en espacios según ocupación detectada con YOLO, logrando un 97.36% de precisión con árboles de decisión. Los sistemas HVAC consumen el 40% de la energía de los edificios, exactamente el problema que abordo en mi TFM en curso sobre optimización de climatización."
-tags: ["Deep Learning", "HVAC", "Eficiencia Energética", "IoT", "Edificios", "Series Temporales"]
+resumen: "Detecta la ocupación con YOLO y predice la temperatura preferida. En su simulación, climatizar solo cuando hay gente y a esa temperatura ahorra cerca del 76 % de energía. Completa mi TFM: yo predigo el consumo y ellos actúan sobre él."
+tags: ["Climatización", "YOLO"]
 ---
