@@ -1,48 +1,46 @@
 export type Lang = "es" | "en";
 
+export const LINKEDIN = "https://linkedin.com/in/jose-ignacio-esteban-gonzalez";
+export const GITHUB = "https://github.com/NachoATM";
+export const EMAIL = "nachoestebang@gmail.com";
+
 export const ui = {
   es: {
-    title: "Jose Ignacio Esteban González, Data Engineer y Data Scientist",
+    title: "Jose Ignacio Esteban González, Data Engineer y Software Engineer",
     description:
-      "Data Engineer y Data Scientist en Madrid. Pipelines de datos, machine learning y software para construcción, industria y energía.",
+      "Data Engineer y Software Engineer en Madrid, con más de 4 años en producción. Pipelines de datos, machine learning y aplicaciones para construcción e industria.",
     skip: "Saltar al contenido",
-    menu: "Menú",
     theme: "Tema oscuro",
     otherLang: "English",
-    role: "Data Engineer y Data Scientist",
+    role: "Data Engineer y Software Engineer con más de 4 años en producción",
     intro:
-      "Construyo pipelines, modelos y aplicaciones que se usan en el trabajo diario, sobre todo en construcción industrializada, fabricación y energía.",
-    seeProjects: "Ver proyectos",
-    seeCv: "Ver CV (PDF)",
-    sheet: [
-      ["Ubicación", "Madrid, con disponibilidad para reubicarme en la UE o EE. UU."],
-      ["Ahora", "Datos y software en QubiQ, y docencia en la Universidad de Nebrija"],
-      ["Certificación", "AWS Cloud Practitioner"],
+      "Construyo pipelines, modelos y aplicaciones para construcción, industria y energía. Trabajo en QubiQ y doy clases de datos en la Universidad de Nebrija.",
+    place: "Madrid. Disponible para reubicarme en la UE o EE. UU.",
+    linkedin: "Escríbeme por LinkedIn",
+    cv: "Ver CV (PDF)",
+    projects: "Proyectos",
+    otherProjects: "Otros proyectos",
+    experience: "Experiencia",
+    skills: "Tecnologías",
+    skillGroups: [
+      ["Datos y cloud", "Apache Spark, PySpark, ETL/ELT, AWS, Docker, Git"],
+      ["Machine learning", "Python, Scikit-learn, XGBoost, series temporales, Pandas, NumPy"],
+      ["Bases de datos", "SQL, PostgreSQL, modelado de datos, optimización de consultas"],
+      ["Aplicaciones", "Odoo, JavaScript, Node.js, React, Supabase"],
       ["Idiomas", "Español nativo, inglés B2, francés A2"],
     ],
-    timeline: "Cronograma",
-    timelineHelp: "Cada fila enlaza a su detalle.",
-    work: "Trabajo",
-    projects: "Proyectos",
     education: "Formación",
-    today: "Hoy",
-    todayRange: "hoy",
-    bar: "Periodo",
-    milestone: "Entrega o última versión",
-    experience: "Experiencia",
-    problem: "Problema",
-    done: "Qué hice",
-    status: "Estado",
-    tools: "Tecnologías",
+    certs: "Certificaciones",
+    verify: "Verificar",
     code: "Ver código",
     demo: "Ver demo",
     enlarge: "Ampliar captura",
-    otherProjects: "Proyectos académicos",
-    degrees: "Estudios",
-    certs: "Certificaciones",
-    verify: "Verificar",
-    repos: "Código",
-    profile: "Perfil de GitHub",
+    contact: "¿Hablamos?",
+    contactText: "Si buscas a alguien de datos para tu equipo o tienes un proyecto, escríbeme.",
+    resources: "Prompts y lecturas",
+    resourcesTitle: "Prompts y lecturas, Jose Ignacio Esteban González",
+    resourcesDescription: "Plantillas de prompts para análisis y pipelines de datos, y estudios relacionados con mis proyectos.",
+    back: "Volver al portfolio",
     prompts: "Prompts",
     promptsIntro: "Dos plantillas para empezar un análisis o un pipeline. Cópialas y rellena los campos entre corchetes.",
     showPrompt: "Ver prompt",
@@ -51,51 +49,43 @@ export const ui = {
     copyFail: "Selecciona y copia el texto",
     articles: "Lecturas",
     articlesIntro: "Estudios de otros autores relacionados con mis proyectos, y por qué me interesan.",
-    contact: "Contacto",
-    contactText: "¿Tienes un puesto o un proyecto de datos? Escríbeme y lo hablamos.",
   },
   en: {
-    title: "Jose Ignacio Esteban González, Data Engineer and Data Scientist",
+    title: "Jose Ignacio Esteban González, Data Engineer and Software Engineer",
     description:
-      "Data Engineer and Data Scientist in Madrid. Data pipelines, machine learning and software for construction, manufacturing and energy.",
+      "Data Engineer and Software Engineer in Madrid with 4+ years in production. Data pipelines, machine learning and applications for construction and manufacturing.",
     skip: "Skip to content",
-    menu: "Menu",
     theme: "Dark theme",
     otherLang: "Español",
-    role: "Data Engineer and Data Scientist",
+    role: "Data Engineer and Software Engineer with 4+ years in production",
     intro:
-      "I build pipelines, models and applications that people use in their daily work, mostly in industrialized construction, manufacturing and energy.",
-    seeProjects: "See projects",
-    seeCv: "See CV (PDF)",
-    sheet: [
-      ["Location", "Madrid, open to relocating within the EU or to the US"],
-      ["Now", "Data and software at QubiQ, and teaching at Nebrija University"],
-      ["Certification", "AWS Cloud Practitioner"],
+      "I build pipelines, models and applications for construction, manufacturing and energy. I work at QubiQ and teach data at Nebrija University.",
+    place: "Madrid. Open to relocating within the EU or to the US.",
+    linkedin: "Message me on LinkedIn",
+    cv: "See CV (PDF)",
+    projects: "Projects",
+    otherProjects: "Other projects",
+    experience: "Experience",
+    skills: "Technologies",
+    skillGroups: [
+      ["Data and cloud", "Apache Spark, PySpark, ETL/ELT, AWS, Docker, Git"],
+      ["Machine learning", "Python, Scikit-learn, XGBoost, time series, Pandas, NumPy"],
+      ["Databases", "SQL, PostgreSQL, data modeling, query optimization"],
+      ["Applications", "Odoo, JavaScript, Node.js, React, Supabase"],
       ["Languages", "Native Spanish, B2 English, A2 French"],
     ],
-    timeline: "Timeline",
-    timelineHelp: "Each row links to its details.",
-    work: "Work",
-    projects: "Projects",
     education: "Education",
-    today: "Today",
-    todayRange: "today",
-    bar: "Period",
-    milestone: "Delivery or latest version",
-    experience: "Experience",
-    problem: "Problem",
-    done: "What I did",
-    status: "Status",
-    tools: "Technologies",
+    certs: "Certifications",
+    verify: "Verify",
     code: "See code",
     demo: "See demo",
     enlarge: "Enlarge screenshot",
-    otherProjects: "Academic projects",
-    degrees: "Degrees",
-    certs: "Certifications",
-    verify: "Verify",
-    repos: "Code",
-    profile: "GitHub profile",
+    contact: "Let's talk",
+    contactText: "If you need a data person on your team or have a project in mind, write to me.",
+    resources: "Prompts and reading",
+    resourcesTitle: "Prompts and reading, Jose Ignacio Esteban González",
+    resourcesDescription: "Prompt templates for data analysis and pipelines, and studies related to my projects.",
+    back: "Back to portfolio",
     prompts: "Prompts",
     promptsIntro: "Two templates to start an analysis or a pipeline. Copy one and fill in the fields in brackets.",
     showPrompt: "Show prompt",
@@ -104,8 +94,6 @@ export const ui = {
     copyFail: "Select and copy the text",
     articles: "Reading",
     articlesIntro: "Studies by other authors related to my projects, and why they matter to me.",
-    contact: "Contact",
-    contactText: "Have a data role or project in mind? Write to me and let's talk.",
   },
 } as const;
 
@@ -113,14 +101,15 @@ export const ui = {
 export const path = (p = "") =>
   `${import.meta.env.BASE_URL.replace(/\/$/, "")}/${p}`;
 
-export const home = (lang: Lang) => path(lang === "en" ? "en/" : "");
+/** Ruta de una página en un idioma: page("en", "recursos/") -> /portfolio/en/recursos/ */
+export const page = (lang: Lang, p = "") => path((lang === "en" ? "en/" : "") + p);
 
 /** Id de ancla a partir del id de contenido: "planobra.es.md" -> "planobra". */
 export const anchor = (id: string) => id.replace(/\.(es|en)\.md$/, "");
 
 /** "2022" o "2022–2026". Las fechas del frontmatter son UTC. */
-export const years = (from: Date | undefined, to: Date | string) => {
-  const end = typeof to === "string" ? to : String(to.getUTCFullYear());
-  const start = from && String(from.getUTCFullYear());
-  return start && start !== end ? `${start}–${end}` : end;
+export const years = (from: Date | undefined, to: Date) => {
+  const end = to.getUTCFullYear();
+  const start = from?.getUTCFullYear() ?? end;
+  return start === end ? `${end}` : `${start}–${end}`;
 };

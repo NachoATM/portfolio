@@ -1,7 +1,6 @@
 ---
 idioma: "en"
 titulo: "Injury risk in football"
-corto: "Football injuries"
 orden: 5
 fecha: 2025-06-01
 badge: "Master's thesis"

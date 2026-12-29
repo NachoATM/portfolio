@@ -1,0 +1,52 @@
+---
+// Prompts y lecturas. La comparten /recursos/ y /en/recursos/.
+import { getCollection } from "astro:content";
+import Base from "../layouts/Base.astro";
+import PromptCard from "./PromptCard.astro";
+import { ui, page, type Lang } from "../i18n";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = ui[lang];
+
+const own = ({ data }: { data: { idioma: Lang } }) => data.idioma === lang;
+const prompts = await getCollection("prompts", own);
+const articulos = (await getCollection("articulos", own)).sort(
+  (a, b) => b.data.fecha.getTime() - a.data.fecha.getTime()
+);
+const month = (d: Date) =>
+  d.toLocaleDateString(lang === "es" ? "es-ES" : "en-GB", { month: "long", year: "numeric", timeZone: "UTC" });
+---
+
+<Base lang={lang} route="recursos/" title={t.resourcesTitle} description={t.resourcesDescription}>
+  <div class="wrap resources-head">
+    <p class="links"><a href={page(lang)}>{t.back}</a></p>
+    <h1>{t.resources}</h1>
+  </div>
+
+  <section id="prompts" class="section wrap">
+    <h2>{t.prompts}</h2>
+    <p class="section-intro">{t.promptsIntro}</p>
+    <div class="halves">
+      {prompts.map(({ data, body }) => (
+        <PromptCard lang={lang} titulo={data.titulo} descripcion={data.descripcion} body={body} github={data.github} demo={data.demo} />
+      ))}
+    </div>
+  </section>
+
+  <section id="articulos" class="section wrap">
+    <h2>{t.articles}</h2>
+    <p class="section-intro">{t.articlesIntro}</p>
+    {articulos.map(({ data }) => (
+      <article class="row">
+        <div>
+          <h3><a href={data.url} target="_blank" rel="noopener">{data.titulo}</a></h3>
+          <p class="soft">{data.fuente}, {month(data.fecha)}</p>
+        </div>
+        <p>{data.resumen}</p>
+      </article>
+    ))}
+  </section>
+</Base>

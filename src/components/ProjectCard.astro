@@ -1,0 +1,38 @@
+---
+import { Image } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
+import { ui, anchor, years, type Lang } from "../i18n";
+
+interface Props {
+  lang: Lang;
+  project: CollectionEntry<"proyectos">;
+}
+const { lang, project } = Astro.props;
+const p = project.data;
+const t = ui[lang];
+---
+
+<article id={anchor(project.id)} class:list={["project", { "has-shot": p.imagen }]}>
+  {p.imagen && (
+    <figure>
+      <a href={p.imagen.src} target="_blank" rel="noopener" aria-label={`${t.enlarge}: ${p.titulo}`}>
+        <Image src={p.imagen} alt={p.imagen_alt ?? ""} widths={[480, 720, 1080, 1440]} sizes="(max-width: 860px) 92vw, 640px" quality={82} />
+      </a>
+      {p.imagen_pie && <figcaption class="soft">{p.imagen_pie}</figcaption>}
+    </figure>
+  )}
+  <div class="project-text">
+    <h3>{p.titulo}</h3>
+    <p class="soft">{p.badge}, {years(p.inicio, p.fecha)}</p>
+    <p class="lead">{p.resumen}</p>
+    {p.hecho && <p>{p.hecho}</p>}
+    {p.estado && <p class="status">{p.estado}</p>}
+    <p class="soft">{p.stack.join(", ")}</p>
+    {(p.demo || p.repo) && (
+      <p class="links">
+        {p.demo && <a href={p.demo} target="_blank" rel="noopener">{t.demo}</a>}
+        {p.repo && <a href={p.repo} target="_blank" rel="noopener">{t.code}</a>}
+      </p>
+    )}
+  </div>
+</article>

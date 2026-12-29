@@ -1,12 +1,10 @@
 ---
 idioma: "es"
 titulo: "ERP para prefabricados de hormigón"
-corto: "ERP prefabricados"
 orden: 2
 fecha: 2026-10-01
 badge: "Proyecto personal"
 resumen: "Reúne ventas, fabricación, calidad y almacén de una empresa de prefabricados."
-problema: "Muchas pymes de fabricación llevan ventas, compras, producción y almacén en hojas de cálculo que no se comunican entre sí."
 hecho: "Un ERP con nueve módulos, desde ventas y compras hasta flota y mantenimiento, que comparten un mismo catálogo de artículos y escandallos."
 estado: "Demo funcional, en desarrollo activo."
 imagen: "../../assets/proyectos/erp-prefabricados.webp"

@@ -7,4 +7,5 @@ lenguaje: "Python"
 color: "#3572A5"
 tags: ["Scikit-learn", "GeoPandas"]
 destacado: false
+oculto: true
 ---

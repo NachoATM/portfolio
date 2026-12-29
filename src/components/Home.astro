@@ -1,11 +1,10 @@
 ---
-// Portada completa. La comparten / (es) y /en/.
+// Portada. La comparten / (es) y /en/. Pensada para quien llega desde LinkedIn:
+// quién soy, pruebas (proyectos), trayectoria y contacto.
 import { getCollection } from "astro:content";
 import Base from "../layouts/Base.astro";
 import Hero from "./Hero.astro";
-import Section from "./Section.astro";
-import ProjectSheet from "./ProjectSheet.astro";
-import PromptCard from "./PromptCard.astro";
+import ProjectCard from "./ProjectCard.astro";
 import { ui, anchor, years, type Lang } from "../i18n";
 
 interface Props {
@@ -15,164 +14,114 @@ const { lang } = Astro.props;
 const t = ui[lang];
 
 const own = ({ data }: { data: { idioma: Lang } }) => data.idioma === lang;
+const byOrder = (a: { data: { orden: number } }, b: { data: { orden: number } }) => a.data.orden - b.data.orden;
 const newest = (a: { data: { fecha: Date } }, b: { data: { fecha: Date } }) =>
   b.data.fecha.getTime() - a.data.fecha.getTime();
 
-const experiencia = (await getCollection("experiencia", own)).sort(
-  (a, b) => a.data.orden - b.data.orden
-);
-const proyectos = (await getCollection("proyectos", own)).sort((a, b) => a.data.orden - b.data.orden);
+const proyectos = (await getCollection("proyectos", own)).sort(byOrder);
+const experiencia = (await getCollection("experiencia", own)).sort(byOrder);
 const titulos = (await getCollection("titulos", own)).sort(newest);
 const certs = (await getCollection("certificaciones", own)).sort(newest);
-const repos = (await getCollection("repos", own))
-  .filter((r) => !r.data.oculto)
-  .sort((a, b) => Number(b.data.destacado) - Number(a.data.destacado));
-const prompts = await getCollection("prompts", own);
-const articulos = (await getCollection("articulos", own)).sort(newest);
+const repos = (await getCollection("repos", own)).filter((r) => !r.data.oculto);
 
 const main = proyectos.filter((p) => p.data.destacado);
-const rest = proyectos.filter((p) => !p.data.destacado);
-
-const groups = [
-  {
-    name: t.work,
-    rows: experiencia.map((e) => ({
-      label: e.data.corto,
-      href: `#${anchor(e.id)}`,
-      start: e.data.inicio,
-      end: e.data.fin,
+const others = [
+  ...repos.map(({ data: r }) => ({
+    titulo: r.titulo,
+    texto: r.descripcion,
+    meta: [r.lenguaje, ...r.tags].join(", "),
+    repo: r.repo as string | undefined,
+  })),
+  ...proyectos
+    .filter((p) => !p.data.destacado)
+    .map(({ data: p }) => ({
+      titulo: p.titulo,
+      texto: p.resumen,
+      meta: `${p.badge}, ${years(p.inicio, p.fecha)}`,
+      repo: p.repo,
     })),
-  },
-  {
-    name: t.projects,
-    rows: [...proyectos].sort(newest).map((p) => ({
-      label: p.data.corto,
-      href: `#${anchor(p.id)}`,
-      start: p.data.inicio,
-      end: p.data.fecha,
-    })),
-  },
-  {
-    name: t.education,
-    rows: titulos.map((d) => ({
-      label: d.data.institucion,
-      href: `#${anchor(d.id)}`,
-      start: d.data.fecha_inicio,
-      end: d.data.fecha,
-    })),
-  },
 ];
-
-const month = (d: Date) =>
-  d.toLocaleDateString(lang === "es" ? "es-ES" : "en-GB", { month: "long", year: "numeric", timeZone: "UTC" });
 ---
 
 <Base lang={lang}>
-  <Hero lang={lang} groups={groups} />
+  <Hero lang={lang} />
 
-  <Section id="experiencia" title={t.experience}>
+  <section id="proyectos" class="section wrap">
+    <h2>{t.projects}</h2>
+    <div class="projects">
+      {main.map((p) => <ProjectCard lang={lang} project={p} />)}
+    </div>
+  </section>
+
+  <section id="experiencia" class="section wrap">
+    <h2>{t.experience}</h2>
     {experiencia.map(({ id, data }) => (
-      <article id={anchor(id)} class="job">
+      <article id={anchor(id)} class="row">
         <div>
           <h3>{data.puesto}</h3>
           <p>{data.empresa}</p>
-          <p class="meta">{data.periodo}</p>
+          <p class="soft">{data.periodo}</p>
         </div>
-        <ul>
+        <ul class="bullets">
           {data.logros.map((l) => <li>{l}</li>)}
         </ul>
       </article>
     ))}
-  </Section>
+  </section>
 
-  <Section id="proyectos" title={t.projects}>
-    {main.map((p) => <ProjectSheet lang={lang} project={p} />)}
-    {rest.length > 0 && (
-      <>
-        <h3 class="sub">{t.otherProjects}</h3>
-        <div class="cols-3">
-          {rest.map(({ id, data }) => (
-            <article id={anchor(id)} class="mini">
-              <h4>{data.titulo}</h4>
-              <p class="meta">{data.badge}, {years(data.inicio, data.fecha)}</p>
-              <p>{data.resumen}</p>
-              <p class="meta">{data.stack.join(", ")}</p>
-              {data.repo && (
-                <p class="links"><a href={data.repo} target="_blank" rel="noopener">{t.code}</a></p>
-              )}
-            </article>
-          ))}
+  <section id="tecnologias" class="section wrap">
+    <h2>{t.skills}</h2>
+    <dl class="skills">
+      {t.skillGroups.map(([k, v]) => (
+        <div class="row">
+          <dt>{k}</dt>
+          <dd>{v}</dd>
         </div>
-      </>
-    )}
-  </Section>
-
-  <Section id="formacion" title={t.education}>
-    <div class="cols-2">
-      <div>
-        <h3 class="sub">{t.degrees}</h3>
-        <ul class="list">
-          {titulos.map(({ id, data }) => (
-            <li id={anchor(id)}>
-              <span class="list-year">{years(data.fecha_inicio, data.fecha)}</span>
-              <span><strong>{data.titulo}</strong>{data.institucion}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-      <div>
-        <h3 class="sub">{t.certs}</h3>
-        <ul class="list">
-          {certs.map(({ data }) => (
-            <li>
-              <span class="list-year">{data.fecha.getUTCFullYear()}</span>
-              <span>
-                <strong>{data.titulo}</strong>{data.emisor}
-                {data.enlace_verificacion && (
-                  <a href={data.enlace_verificacion} target="_blank" rel="noopener">{t.verify}</a>
-                )}
-              </span>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </div>
-  </Section>
-
-  <Section id="repos" title={t.repos}>
-    <a slot="head" href="https://github.com/NachoATM" target="_blank" rel="noopener">{t.profile}</a>
-    <div class="cols-3">
-      {repos.map(({ data }) => (
-        <article class="mini">
-          <h3><a href={data.repo} target="_blank" rel="noopener">{data.titulo}</a></h3>
-          <p>{data.descripcion}</p>
-          <p class="meta">{[data.lenguaje, ...data.tags].join(", ")}</p>
-        </article>
       ))}
+    </dl>
+  </section>
+
+  <section id="formacion" class="section wrap halves">
+    <div>
+      <h2>{t.education}</h2>
+      <ul class="list">
+        {titulos.map(({ data }) => (
+          <li>
+            <strong>{data.titulo}</strong>
+            <span class="soft">{data.institucion}, {years(data.fecha_inicio, data.fecha)}</span>
+          </li>
+        ))}
+      </ul>
     </div>
-  </Section>
-
-  {prompts.length > 0 && (
-    <Section id="prompts" title={t.prompts} intro={t.promptsIntro}>
-      <div class="cols-2">
-        {prompts.map(({ data, body }) => (
-          <PromptCard lang={lang} titulo={data.titulo} descripcion={data.descripcion} body={body} github={data.github} demo={data.demo} />
+    <div>
+      <h2>{t.certs}</h2>
+      <ul class="list">
+        {certs.map(({ data }) => (
+          <li>
+            <strong>{data.titulo}</strong>
+            <span class="soft">{data.emisor}, {data.fecha.getUTCFullYear()}</span>
+            {data.enlace_verificacion && (
+              <a href={data.enlace_verificacion} target="_blank" rel="noopener">{t.verify}</a>
+            )}
+          </li>
         ))}
-      </div>
-    </Section>
-  )}
+      </ul>
+    </div>
+  </section>
 
-  {articulos.length > 0 && (
-    <Section id="articulos" title={t.articles} intro={t.articlesIntro}>
-      <div class="cols-2">
-        {articulos.map(({ data }) => (
-          <article class="mini">
-            <h3><a href={data.url} target="_blank" rel="noopener">{data.titulo}</a></h3>
-            <p class="meta">{data.fuente}, {month(data.fecha)}</p>
-            <p>{data.resumen}</p>
-          </article>
-        ))}
-      </div>
-    </Section>
-  )}
+  <section id="otros" class="section wrap">
+    <h2>{t.otherProjects}</h2>
+    {others.map((o) => (
+      <article class="row">
+        <div>
+          <h3>{o.titulo}</h3>
+          <p class="soft">{o.meta}</p>
+        </div>
+        <div>
+          <p>{o.texto}</p>
+          {o.repo && <p class="links"><a href={o.repo} target="_blank" rel="noopener">{t.code}</a></p>}
+        </div>
+      </article>
+    ))}
+  </section>
 </Base>

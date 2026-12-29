@@ -1,38 +1,20 @@
 ---
-import Timeline, { type Group } from "./Timeline.astro";
-import { ui, path, type Lang } from "../i18n";
+import { ui, path, LINKEDIN, type Lang } from "../i18n";
 
 interface Props {
   lang: Lang;
-  groups: Group[];
 }
-const { lang, groups } = Astro.props;
+const { lang } = Astro.props;
 const t = ui[lang];
 ---
 
-<div class="hero">
-  <div class="wrap">
-    <div class="hero-top">
-      <div>
-        <h1>Jose Ignacio Esteban González</h1>
-        <p class="hero-role">{t.role}</p>
-        <p class="hero-intro">{t.intro}</p>
-        <div class="hero-actions">
-          <a href="#proyectos" class="btn btn-solid">{t.seeProjects}</a>
-          <a href={path(`pdfs/cv-${lang}.pdf`)} target="_blank" rel="noopener" class="btn">{t.seeCv}</a>
-        </div>
-      </div>
-
-      <dl class="sheet">
-        {t.sheet.map(([k, v]) => (
-          <div>
-            <dt>{k}</dt>
-            <dd>{v}</dd>
-          </div>
-        ))}
-      </dl>
-    </div>
-
-    <Timeline lang={lang} groups={groups} />
+<section class="hero wrap">
+  <h1>Jose Ignacio Esteban González</h1>
+  <p class="hero-role">{t.role}</p>
+  <p class="hero-intro">{t.intro}</p>
+  <p class="soft">{t.place}</p>
+  <div class="actions">
+    <a href={LINKEDIN} target="_blank" rel="noopener" class="btn btn-solid">{t.linkedin}</a>
+    <a href={path(`pdfs/cv-${lang}.pdf`)} target="_blank" rel="noopener" class="btn">{t.cv}</a>
   </div>
-</div>
+</section>

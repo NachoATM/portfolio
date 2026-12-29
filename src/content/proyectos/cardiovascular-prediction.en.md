@@ -1,7 +1,6 @@
 ---
 idioma: "en"
 titulo: "Cardiovascular risk"
-corto: "Cardiovascular risk"
 orden: 6
 fecha: 2025-06-01
 badge: "Bachelor's thesis"

@@ -2,7 +2,6 @@
 idioma: "es"
 puesto: "Data Engineer y Software Engineer"
 empresa: "QubiQ, Madrid"
-corto: "QubiQ"
 periodo: "Desde junio de 2022"
 orden: 1
 inicio: 2022-06-01

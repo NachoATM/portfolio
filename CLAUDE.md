@@ -17,11 +17,16 @@ src/
 │   └── articulos/
 ├── pages/
 │   ├── index.astro      ← protegido (español)
-│   └── en/index.astro   ← protegido
+│   ├── recursos.astro   ← protegido (prompts y lecturas)
+│   └── en/              ← protegido (mismas páginas en inglés)
 ├── components/          ← protegido (Home.astro monta la portada en los dos idiomas)
 ├── layouts/             ← protegido
 └── styles/global.css    ← protegido
 ```
+
+## Para quién es
+
+Para quien llega desde LinkedIn, casi siempre con el móvil y poco tiempo. La portada va en este orden: quién soy y contacto, proyectos, experiencia, tecnologías, formación. Lo secundario va en `/recursos/`.
 
 ## Para añadir contenido
 
@@ -36,14 +41,12 @@ src/
 ```yaml
 idioma: "es"
 titulo: "Nombre del proyecto"
-corto: "Nombre corto"        # etiqueta en el cronograma
 orden: 1                      # posición en la lista
-inicio: 2025-09-01            # opcional: con inicio es una barra, sin él un hito
+inicio: 2025-09-01            # opcional
 fecha: 2026-01-15             # entrega o última versión
 badge: "Proyecto personal"
 resumen: "Una frase de qué hace"
-problema: "Qué hacía falta"   # problema, hecho y estado solo se ven si es destacado
-hecho: "Qué construiste"
+hecho: "Qué construiste"      # hecho y estado solo se ven si es destacado
 estado: "En qué punto está"
 imagen: "../../assets/proyectos/captura.webp"   # opcional, solo si es destacado
 imagen_alt: "Qué se ve en la captura"
@@ -51,7 +54,7 @@ imagen_pie: "Pie de la captura"
 stack: ["Tech1", "Tech2"]
 repo: "https://github.com/usuario/repo"   # opcional
 demo: "https://demo.com"                  # opcional
-destacado: true               # false: va en "Proyectos académicos"
+destacado: true               # false: va en "Otros proyectos"
 ```
 
 ### Experiencia
@@ -59,7 +62,6 @@ destacado: true               # false: va en "Proyectos académicos"
 idioma: "es"
 puesto: "Puesto"
 empresa: "Empresa, Ciudad"
-corto: "Empresa"
 orden: 1
 periodo: "Desde junio de 2022"
 inicio: 2022-06-01
@@ -98,12 +100,12 @@ lenguaje: "Python"
 color: "#3572A5"
 tags: ["tag1"]
 destacado: false
-oculto: false                 # true si el repo no es público
+oculto: false                 # true si no es público o ya sale como proyecto
 ```
 
 ## Reglas
 
-- Todo contenido necesita versión ES y EN con el mismo nombre de archivo (también es el ancla del cronograma)
+- Todo contenido necesita versión ES y EN con el mismo nombre de archivo
 - No toques `src/pages/`, `src/components/`, `src/layouts/` sin preguntar
 - El tema claro/oscuro usa la clase `dark` en `<html>` (gestionado por JS en Base.astro)
 - Deploy automático al hacer push a `main`

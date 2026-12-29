@@ -1,21 +1,25 @@
 ---
-import { ui, type Lang } from "../i18n";
+import { ui, page, LINKEDIN, GITHUB, EMAIL, type Lang } from "../i18n";
 
 interface Props {
   lang: Lang;
 }
-const t = ui[Astro.props.lang];
+const { lang } = Astro.props;
+const t = ui[lang];
 ---
 
 <footer id="contacto" class="footer">
   <div class="wrap">
     <h2>{t.contact}</h2>
     <p>{t.contactText}</p>
-    <a class="footer-mail" href="mailto:nachoestebang@gmail.com">nachoestebang@gmail.com</a>
-    <div class="footer-links">
-      <a href="https://linkedin.com/in/jose-ignacio-esteban-gonzalez" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://github.com/NachoATM" target="_blank" rel="noopener">GitHub</a>
-      <span>© {new Date().getFullYear()} Jose Ignacio Esteban González</span>
+    <div class="actions">
+      <a href={LINKEDIN} target="_blank" rel="noopener" class="btn btn-solid">{t.linkedin}</a>
+      <a href={`mailto:${EMAIL}`} class="btn">{EMAIL}</a>
     </div>
+    <p class="footer-end">
+      <a href={GITHUB} target="_blank" rel="noopener">GitHub</a>
+      <a href={page(lang, "recursos/")}>{t.resources}</a>
+      <span>© {new Date().getFullYear()} Jose Ignacio Esteban González</span>
+    </p>
   </div>
 </footer>

@@ -2,7 +2,6 @@
 idioma: "es"
 puesto: "Profesor adjunto"
 empresa: "Universidad de Nebrija, Madrid"
-corto: "Univ. de Nebrija"
 periodo: "Desde 2026"
 orden: 2
 inicio: 2026-01-01

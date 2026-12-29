@@ -1,29 +1,33 @@
-// Genera public/og-image.png. Uso: node scripts/generate-og.cjs
-// DIN Condensed y Helvetica Neue vienen con macOS; en otro sistema se usarán las alternativas.
+// Genera public/og-image.png, la imagen que muestra LinkedIn al compartir el enlace.
+// Uso: node scripts/generate-og.cjs
 const sharp = require("sharp");
 const path = require("path");
+const root = path.join(__dirname, "..");
 
-const x = (year) => 80 + (year - 2017) * 104;
-const bars = [
-  [2017.67, 2022.42], [2022.25, 2025.42], [2022.42, 2027], [2024.67, 2025.5], [2025.67, 2026.42],
-];
-const milestones = [2022.92, 2025.42, 2026.42, 2026.67, 2026.75];
-
-const svg = `<svg width="1200" height="630" xmlns="http://www.w3.org/2000/svg">
-  <rect width="1200" height="630" fill="#12408f"/>
-  <g font-family="DIN Condensed, Barlow Condensed, Arial Narrow, sans-serif" font-size="124" font-weight="700" fill="#fff">
-    <text x="76" y="158">Jose Ignacio</text>
-    <text x="76" y="268">Esteban González</text>
+const text = `<svg width="1200" height="630" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica Neue, Arial, sans-serif">
+  <g font-size="62" font-weight="700" fill="#14211c" letter-spacing="-1.5">
+    <text x="64" y="196">Jose Ignacio</text>
+    <text x="64" y="266">Esteban</text>
+    <text x="64" y="336">González</text>
   </g>
-  <text x="80" y="326" font-family="Helvetica Neue, Arial, sans-serif" font-size="34" fill="#cfdef7">Data Engineer &amp; Data Scientist</text>
-  ${Array.from({ length: 11 }, (_, i) => `<rect x="${x(2017 + i)}" y="390" width="1" height="190" fill="#fff" opacity=".25"/>`).join("")}
-  <rect x="80" y="390" width="1040" height="2" fill="#fff"/>
-  ${bars.map(([a, b], i) => `<rect x="${x(a)}" y="${408 + i * 28}" width="${x(b) - x(a)}" height="15" fill="#fff"/>`).join("")}
-  ${milestones.map((m) => `<rect x="-8" y="-8" width="16" height="16" fill="#ffc93c" transform="translate(${x(m)} 562) rotate(45)"/>`).join("")}
+  <g font-size="33" font-weight="500" fill="#0b5d46">
+    <text x="64" y="408">Data Engineer</text>
+    <text x="64" y="450">y Software Engineer</text>
+  </g>
 </svg>`;
 
-sharp(Buffer.from(svg))
-  .png()
-  .toFile(path.join(__dirname, "../public/og-image.png"))
-  .then(() => console.log("public/og-image.png generada (1200×630)"))
-  .catch((err) => { console.error(err); process.exit(1); });
+(async () => {
+  const w = 900, h = 510;
+  const mask = Buffer.from(`<svg width="${w}" height="${h}"><rect width="${w + 40}" height="${h}" rx="14"/></svg>`);
+  const shot = await sharp(path.join(root, "src/assets/proyectos/planobra.webp"))
+    .resize(w, h, { fit: "cover", position: "left top" })
+    .composite([{ input: mask, blend: "dest-in" }])
+    .png()
+    .toBuffer();
+  const visible = await sharp(shot).extract({ left: 0, top: 0, width: 680, height: h }).toBuffer();
+  await sharp({ create: { width: 1200, height: 630, channels: 3, background: "#e9f2ee" } })
+    .composite([{ input: visible, left: 520, top: 60 }, { input: Buffer.from(text), left: 0, top: 0 }])
+    .png({ palette: true })
+    .toFile(path.join(root, "public/og-image.png"));
+  console.log("public/og-image.png generada (1200×630)");
+})();

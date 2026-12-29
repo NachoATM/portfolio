@@ -5,13 +5,11 @@ const proyectos = defineCollection({
   schema: ({ image }) => z.object({
     idioma: z.enum(["es", "en"]),
     titulo: z.string(),
-    corto: z.string(), // etiqueta en el cronograma
     orden: z.number(), // posición en la lista
-    inicio: z.date().optional(), // con inicio: barra; sin él: hito
+    inicio: z.date().optional(),
     fecha: z.date(),
     resumen: z.string(),
     // Solo se muestran en los proyectos destacados
-    problema: z.string().optional(),
     hecho: z.string().optional(),
     estado: z.string().optional(),
     imagen: image().optional(), // captura en src/assets/proyectos
@@ -31,7 +29,6 @@ const experiencia = defineCollection({
     idioma: z.enum(["es", "en"]),
     puesto: z.string(),
     empresa: z.string(),
-    corto: z.string(),
     orden: z.number(), // el puesto principal, primero
     periodo: z.string(),
     inicio: z.date(),
@@ -78,7 +75,7 @@ const repos = defineCollection({
     color: z.string().default("#3572A5"),
     tags: z.array(z.string()),
     destacado: z.boolean().default(false),
-    oculto: z.boolean().default(false), // true si el repo no es público
+    oculto: z.boolean().default(false), // true si no es público o ya sale como proyecto
   }),
 });
 

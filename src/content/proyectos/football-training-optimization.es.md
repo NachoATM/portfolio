@@ -1,7 +1,6 @@
 ---
 idioma: "es"
 titulo: "Riesgo de lesión en fútbol"
-corto: "Lesiones en fútbol"
 orden: 5
 fecha: 2025-06-01
 badge: "Trabajo de Fin de Máster"

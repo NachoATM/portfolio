@@ -1,7 +1,6 @@
 ---
 idioma: "en"
 titulo: "U.S. housing prices"
-corto: "Housing prices"
 orden: 7
 fecha: 2022-12-01
 badge: "Bootcamp project"

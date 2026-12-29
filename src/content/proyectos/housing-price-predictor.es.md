@@ -1,7 +1,6 @@
 ---
 idioma: "es"
 titulo: "Precio de la vivienda en EE. UU."
-corto: "Precio de vivienda"
 orden: 7
 fecha: 2022-12-01
 badge: "Proyecto de bootcamp"

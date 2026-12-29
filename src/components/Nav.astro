@@ -1,45 +1,29 @@
 ---
-import { ui, home, type Lang } from "../i18n";
+import { ui, page, type Lang } from "../i18n";
 
 interface Props {
   lang: Lang;
+  route: string;
 }
-const { lang } = Astro.props;
+const { lang, route } = Astro.props;
 const t = ui[lang];
 const other: Lang = lang === "es" ? "en" : "es";
-
 const links = [
-  ["#experiencia", t.experience],
-  ["#proyectos", t.projects],
-  ["#formacion", t.education],
-  ["#repos", t.repos],
-  ["#prompts", t.prompts],
-  ["#articulos", t.articles],
-  ["#contacto", t.contact],
+  ["proyectos", t.projects],
+  ["experiencia", t.experience],
+  ["contacto", t.contact],
 ];
 ---
 
-<header class="nav">
-  <div class="wrap nav-inner">
-    <a href={home(lang)} class="nav-name">Jose Ignacio Esteban</a>
-
-    <nav class="nav-links" aria-label={t.menu}>
-      {links.map(([href, label]) => <a href={href}>{label}</a>)}
-    </nav>
-
-    <div class="nav-tools">
-      <a href={home(other)} hreflang={other} lang={other}>{t.otherLang}</a>
-      <button id="theme-toggle" class="theme-toggle" type="button" role="switch" aria-checked="false" aria-label={t.theme}>
-        <span></span>
-      </button>
-      <details class="nav-menu">
-        <summary>{t.menu}</summary>
-        <nav aria-label={t.menu}>
-          {links.map(([href, label]) => <a href={href}>{label}</a>)}
-        </nav>
-      </details>
-    </div>
-  </div>
+<header class="nav wrap">
+  <a href={page(lang)} class="nav-name">Jose Ignacio Esteban</a>
+  <nav>
+    {links.map(([id, label]) => <a href={`${page(lang)}#${id}`}>{label}</a>)}
+  </nav>
+  <a href={page(other, route)} hreflang={other} lang={other}>{t.otherLang}</a>
+  <button id="theme-toggle" class="theme-toggle" type="button" role="switch" aria-checked="false" aria-label={t.theme}>
+    <span></span>
+  </button>
 </header>
 
 <script>
@@ -50,17 +34,5 @@ const links = [
     const dark = root.classList.toggle("dark");
     btn.setAttribute("aria-checked", String(dark));
     try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch {}
-  });
-
-  const menu = document.querySelector<HTMLDetailsElement>(".nav-menu")!;
-  document.addEventListener("click", (e) => {
-    const target = e.target as Element;
-    if (!menu.contains(target) || target.closest(".nav-menu a")) menu.open = false;
-  });
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && menu.open) {
-      menu.open = false;
-      menu.querySelector("summary")!.focus();
-    }
   });
 </script>
