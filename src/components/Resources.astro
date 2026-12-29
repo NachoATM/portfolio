@@ -31,7 +31,7 @@ const month = (d: Date) =>
     <p class="section-intro">{t.promptsIntro}</p>
     <div class="halves">
       {prompts.map(({ data, body }) => (
-        <PromptCard lang={lang} titulo={data.titulo} descripcion={data.descripcion} body={body} github={data.github} demo={data.demo} />
+        <PromptCard lang={lang} titulo={data.titulo} descripcion={data.descripcion} body={body} demo={data.demo} />
       ))}
     </div>
   </section>

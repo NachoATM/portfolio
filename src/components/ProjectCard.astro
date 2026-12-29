@@ -6,17 +6,19 @@ import { ui, anchor, years, type Lang } from "../i18n";
 interface Props {
   lang: Lang;
   project: CollectionEntry<"proyectos">;
+  /** Captura a la derecha y texto a la izquierda */
+  flip?: boolean;
 }
-const { lang, project } = Astro.props;
+const { lang, project, flip = false } = Astro.props;
 const p = project.data;
 const t = ui[lang];
 ---
 
-<article id={anchor(project.id)} class:list={["project", { "has-shot": p.imagen }]}>
+<article id={anchor(project.id)} class:list={["project", { "has-shot": p.imagen, flip }]}>
   {p.imagen && (
     <figure>
       <a href={p.imagen.src} target="_blank" rel="noopener" aria-label={`${t.enlarge}: ${p.titulo}`}>
-        <Image src={p.imagen} alt={p.imagen_alt ?? ""} widths={[480, 720, 1080, 1440]} sizes="(max-width: 860px) 92vw, 640px" quality={82} />
+        <Image src={p.imagen} alt={p.imagen_alt ?? ""} widths={[480, 720, 1080, 1440]} sizes="(max-width: 860px) 170vw, 640px" quality={82} />
       </a>
       {p.imagen_pie && <figcaption class="soft">{p.imagen_pie}</figcaption>}
     </figure>
@@ -27,12 +29,7 @@ const t = ui[lang];
     <p class="lead">{p.resumen}</p>
     {p.hecho && <p>{p.hecho}</p>}
     {p.estado && <p class="status">{p.estado}</p>}
-    <p class="soft">{p.stack.join(", ")}</p>
-    {(p.demo || p.repo) && (
-      <p class="links">
-        {p.demo && <a href={p.demo} target="_blank" rel="noopener">{t.demo}</a>}
-        {p.repo && <a href={p.repo} target="_blank" rel="noopener">{t.code}</a>}
-      </p>
-    )}
+    <p class="tags">{p.stack.map((x) => <span>{x}</span>)}</p>
+    {p.demo && <p class="links"><a href={p.demo} target="_blank" rel="noopener">{t.demo}</a></p>}
   </div>
 </article>

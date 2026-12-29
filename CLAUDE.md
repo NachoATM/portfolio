@@ -52,7 +52,7 @@ imagen: "../../assets/proyectos/captura.webp"   # opcional, solo si es destacado
 imagen_alt: "Qué se ve en la captura"
 imagen_pie: "Pie de la captura"
 stack: ["Tech1", "Tech2"]
-repo: "https://github.com/usuario/repo"   # opcional
+repo: "https://github.com/usuario/repo"   # opcional, no se muestra: la web enlaza el perfil de GitHub
 demo: "https://demo.com"                  # opcional
 destacado: true               # false: va en "Otros proyectos"
 ```

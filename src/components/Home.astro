@@ -30,7 +30,6 @@ const others = [
     titulo: r.titulo,
     texto: r.descripcion,
     meta: [r.lenguaje, ...r.tags].join(", "),
-    repo: r.repo as string | undefined,
   })),
   ...proyectos
     .filter((p) => !p.data.destacado)
@@ -38,7 +37,6 @@ const others = [
       titulo: p.titulo,
       texto: p.resumen,
       meta: `${p.badge}, ${years(p.inicio, p.fecha)}`,
-      repo: p.repo,
     })),
 ];
 ---
@@ -49,7 +47,7 @@ const others = [
   <section id="proyectos" class="section wrap">
     <h2>{t.projects}</h2>
     <div class="projects">
-      {main.map((p) => <ProjectCard lang={lang} project={p} />)}
+      {main.map((p, i) => <ProjectCard lang={lang} project={p} flip={i % 2 === 1} />)}
     </div>
   </section>
 
@@ -117,10 +115,7 @@ const others = [
           <h3>{o.titulo}</h3>
           <p class="soft">{o.meta}</p>
         </div>
-        <div>
-          <p>{o.texto}</p>
-          {o.repo && <p class="links"><a href={o.repo} target="_blank" rel="noopener">{t.code}</a></p>}
-        </div>
+        <p>{o.texto}</p>
       </article>
     ))}
   </section>

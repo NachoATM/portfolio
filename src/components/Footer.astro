@@ -1,4 +1,5 @@
 ---
+import Icon from "./Icon.astro";
 import { ui, page, LINKEDIN, GITHUB, EMAIL, type Lang } from "../i18n";
 
 interface Props {
@@ -13,11 +14,11 @@ const t = ui[lang];
     <h2>{t.contact}</h2>
     <p>{t.contactText}</p>
     <div class="actions">
-      <a href={LINKEDIN} target="_blank" rel="noopener" class="btn btn-solid">{t.linkedin}</a>
+      <a href={LINKEDIN} target="_blank" rel="noopener" class="btn btn-solid"><Icon name="linkedin" />{t.linkedin}</a>
+      <a href={GITHUB} target="_blank" rel="noopener" class="btn"><Icon name="github" />GitHub</a>
       <a href={`mailto:${EMAIL}`} class="btn">{EMAIL}</a>
     </div>
     <p class="footer-end">
-      <a href={GITHUB} target="_blank" rel="noopener">GitHub</a>
       <a href={page(lang, "recursos/")}>{t.resources}</a>
       <span>© {new Date().getFullYear()} Jose Ignacio Esteban González</span>
     </p>

@@ -6,10 +6,9 @@ interface Props {
   titulo: string;
   descripcion: string;
   body: string;
-  github?: string;
   demo?: string;
 }
-const { lang, titulo, descripcion, body, github, demo } = Astro.props;
+const { lang, titulo, descripcion, body, demo } = Astro.props;
 const t = ui[lang];
 ---
 
@@ -22,7 +21,6 @@ const t = ui[lang];
   </details>
   <p class="links">
     <button type="button" class="copy" data-copy={t.copy} data-done={t.copied} data-fail={t.copyFail} aria-live="polite">{t.copy}</button>
-    {github && <a href={github} target="_blank" rel="noopener">{t.code}</a>}
     {demo && <a href={demo} target="_blank" rel="noopener">{t.demo}</a>}
   </p>
 </article>
