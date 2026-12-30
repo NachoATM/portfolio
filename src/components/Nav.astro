@@ -1,6 +1,5 @@
 ---
-import { getCollection } from "astro:content";
-import { ui, page, path, anchor, type Lang } from "../i18n";
+import { ui, page, type Lang } from "../i18n";
 
 interface Props {
   lang: Lang;
@@ -9,60 +8,22 @@ interface Props {
 const { lang, route } = Astro.props;
 const t = ui[lang];
 const other: Lang = lang === "es" ? "en" : "es";
-const to = (id: string) => `${page(lang)}#${id}`;
-
-const projects = (await getCollection("proyectos", ({ data }) => data.idioma === lang && data.destacado))
-  .sort((a, b) => a.data.orden - b.data.orden)
-  .map(({ id, data }) => ({ href: to(anchor(id)), title: data.titulo, text: data.resumen }));
-
-const menus = [
-  { id: "menu-proyectos", label: t.projects, items: projects },
-  {
-    id: "menu-trayectoria",
-    label: t.background,
-    items: [
-      { href: to("experiencia"), title: t.experience, text: t.menu.experience },
-      { href: to("tecnologias"), title: t.skills, text: t.menu.skills },
-      { href: to("formacion"), title: t.menu.educationTitle, text: t.menu.education },
-      { href: path(`pdfs/cv-${lang}.pdf`), title: t.cv, text: t.menu.cv, blank: true },
-    ] as { href: string; title: string; text: string; blank?: boolean }[],
-  },
+const links = [
+  ["proyectos", t.projects],
+  ["experiencia", t.experience],
+  ["contacto", t.contact],
 ];
 ---
 
 <header class="nav wrap">
-  <div class="nav-box">
-    <a href={page(lang)} class="nav-name">Jose Ignacio Esteban</a>
-    <button type="button" class="nav-link nav-toggle" aria-expanded="false">{t.menu.open}</button>
-    <nav aria-label={t.menu.open}>
-      {menus.map((m) => (
-        <button type="button" class="nav-link nav-drop" aria-expanded="false" aria-controls={m.id}>
-          {m.label}
-          <svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4.2 6 8.2l4-4" /></svg>
-        </button>
-        <div id={m.id} class="nav-panel">
-          <p class="nav-panel-title">{m.label}</p>
-          <ul>
-            {m.items.map((i) => (
-              <li>
-                <a href={i.href} {...("blank" in i && i.blank ? { target: "_blank", rel: "noopener" } : {})}>
-                  <strong>{i.title}</strong>
-                  <span>{i.text}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))}
-      <a href="#contacto" class="nav-link nav-contact">{t.contact}</a>
-    </nav>
-    <a href={page(other, route)} hreflang={other} lang={other} class="nav-link nav-lang" aria-label={t.otherLang}>
-      <span class="long">{t.otherLang}</span><span class="short">{other.toUpperCase()}</span>
-    </a>
-    <button id="theme-toggle" class="theme-toggle" type="button" role="switch" aria-checked="false" aria-label={t.theme}>
-      <span></span>
-    </button>
-  </div>
+  <a href={page(lang)} class="nav-name">Jose Ignacio Esteban</a>
+  <nav>
+    {links.map(([id, label]) => <a href={`${page(lang)}#${id}`}>{label}</a>)}
+  </nav>
+  <a href={page(other, route)} hreflang={other} lang={other}>{t.otherLang}</a>
+  <button id="theme-toggle" class="theme-toggle" type="button" role="switch" aria-checked="false" aria-label={t.theme}>
+    <span></span>
+  </button>
 </header>
 
 <script>
@@ -73,46 +34,5 @@ const menus = [
     const dark = root.classList.toggle("dark");
     btn.setAttribute("aria-checked", String(dark));
     try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch {}
-  });
-
-  // Un solo botón abierto a la vez: el CSS muestra el panel según aria-expanded
-  const box = document.querySelector<HTMLElement>(".nav-box")!;
-  const drops = [...box.querySelectorAll<HTMLButtonElement>(".nav-drop")];
-  const triggers = [box.querySelector<HTMLButtonElement>(".nav-toggle")!, ...drops];
-  let timer = 0;
-  const show = (target: HTMLButtonElement | null) => {
-    clearTimeout(timer);
-    triggers.forEach((b) => b.setAttribute("aria-expanded", String(b === target)));
-  };
-  const current = () => triggers.find((b) => b.getAttribute("aria-expanded") === "true") ?? null;
-
-  let hovered = false;
-  triggers.forEach((b) =>
-    b.addEventListener("click", () => {
-      // Con ratón ya se ha abierto al pasar por encima: el clic no debe cerrarlo
-      if (hovered && current() === b) hovered = false;
-      else show(current() === b ? null : b);
-    })
-  );
-  drops.forEach((b) =>
-    b.addEventListener("pointerenter", (e) => {
-      if (e.pointerType !== "mouse" || current() === b) return;
-      show(b);
-      hovered = true;
-    })
-  );
-  box.querySelector(".nav-contact")!.addEventListener("pointerenter", (e) => {
-    if ((e as PointerEvent).pointerType === "mouse" && current() !== triggers[0]) show(null);
-  });
-  box.addEventListener("pointerenter", () => clearTimeout(timer));
-  box.addEventListener("pointerleave", (e) => {
-    if (e.pointerType === "mouse" && current() !== triggers[0]) timer = window.setTimeout(() => show(null), 250);
-  });
-  box.addEventListener("click", (e) => { if ((e.target as Element).closest("a")) show(null); });
-  box.addEventListener("focusout", (e) => { if (e.relatedTarget && !box.contains(e.relatedTarget as Node)) show(null); });
-  document.addEventListener("pointerdown", (e) => { if (!box.contains(e.target as Node)) show(null); });
-  document.addEventListener("keydown", (e) => {
-    const open = current();
-    if (e.key === "Escape" && open) { show(null); open.focus(); }
   });
 </script>
