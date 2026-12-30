@@ -21,6 +21,15 @@ export const ui = {
     projects: "Proyectos",
     otherProjects: "Otros proyectos",
     experience: "Experiencia",
+    background: "Trayectoria",
+    menu: {
+      open: "Menú",
+      experience: "QubiQ y Universidad de Nebrija",
+      skills: "Datos, machine learning y aplicaciones",
+      educationTitle: "Formación y certificaciones",
+      education: "Grado, dos másteres y certificados",
+      cv: "Todo en una página",
+    },
     skills: "Tecnologías",
     skillGroups: [
       ["Datos y cloud", "Apache Spark, PySpark, ETL/ELT, AWS, Docker, Git"],
@@ -65,6 +74,15 @@ export const ui = {
     projects: "Projects",
     otherProjects: "Other projects",
     experience: "Experience",
+    background: "Background",
+    menu: {
+      open: "Menu",
+      experience: "QubiQ and Nebrija University",
+      skills: "Data, machine learning and applications",
+      educationTitle: "Education and certifications",
+      education: "Degree, two master's and certificates",
+      cv: "Everything on one page",
+    },
     skills: "Technologies",
     skillGroups: [
       ["Data and cloud", "Apache Spark, PySpark, ETL/ELT, AWS, Docker, Git"],
